@@ -1,0 +1,608 @@
+This plugin does not support propagateSizeHints()
+buffer_double_mapped :warning: allocate_buffer: tried to allocate   79 items of size 820. Due to alignment requirements   4096 were allocated.  If this isn't OK, consider padding   your structure to a power-of-two bytes.   On this platform, our allocation granularity is 16384 bytes.
+buffer_double_mapped :warning: allocate_buffer: tried to allocate   35 items of size 1836. Due to alignment requirements   4096 were allocated.  If this isn't OK, consider padding   your structure to a power-of-two bytes.   On this platform, our allocation granularity is 16384 bytes.
+buffer_double_mapped :warning: allocate_buffer: tried to allocate   4 items of size 14688. Due to alignment requirements   512 were allocated.  If this isn't OK, consider padding   your structure to a power-of-two bytes.   On this platform, our allocation granularity is 16384 bytes.
+buffer_double_mapped :warning: allocate_buffer: tried to allocate   79 items of size 820. Due to alignment requirements   4096 were allocated.  If this isn't OK, consider padding   your structure to a power-of-two bytes.   On this platform, our allocation granularity is 16384 bytes.
+buffer_double_mapped :warning: allocate_buffer: tried to allocate   799 items of size 82. Due to alignment requirements   8192 were allocated.  If this isn't OK, consider padding   your structure to a power-of-two bytes.   On this platform, our allocation granularity is 16384 bytes.
+buffer_double_mapped :warning: allocate_buffer: tried to allocate   79 items of size 820. Due to alignment requirements   4096 were allocated.  If this isn't OK, consider padding   your structure to a power-of-two bytes.   On this platform, our allocation granularity is 16384 bytes.
+buffer_double_mapped :warning: allocate_buffer: tried to allocate   799 items of size 82. Due to alignment requirements   8192 were allocated.  If this isn't OK, consider padding   your structure to a power-of-two bytes.   On this platform, our allocation granularity is 16384 bytes.
+buffer_double_mapped :warning: allocate_buffer: tried to allocate   35 items of size 1836. Due to alignment requirements   4096 were allocated.  If this isn't OK, consider padding   your structure to a power-of-two bytes.   On this platform, our allocation granularity is 16384 bytes.
+buffer_double_mapped :warning: allocate_buffer: tried to allocate   39 items of size 1644. Due to alignment requirements   4096 were allocated.  If this isn't OK, consider padding   your structure to a power-of-two bytes.   On this platform, our allocation granularity is 16384 bytes.
+buffer_double_mapped :warning: allocate_buffer: tried to allocate   39 items of size 1644. Due to alignment requirements   4096 were allocated.  If this isn't OK, consider padding   your structure to a power-of-two bytes.   On this platform, our allocation granularity is 16384 bytes.
+buffer_double_mapped :warning: allocate_buffer: tried to allocate   79 items of size 820. Due to alignment requirements   4096 were allocated.  If this isn't OK, consider padding   your structure to a power-of-two bytes.   On this platform, our allocation granularity is 16384 bytes.
+{
+  "status": "PASS",
+  "gnuradio": "3.10.12.0",
+  "python": "3.11.18 (main, Oct 26 2026, 11:32:31) [Clang 21.1.8 ]",
+  "input": "examples/cat.jpg",
+  "output": "results/cat_received.jpg",
+  "noise_voltage": 0.1,
+  "valid_packets": 82,
+  "crc_failed_at_packet_sink": 0,
+  "tx_packets": 82,
+  "lost_packets": 0,
+  "per": 0.0,
+  "invalid_5b_frames": 0,
+  "sync_rejected": 0,
+  "acquired_frames": 82,
+  "source_sha256": "69161612c653ee79f603b1901b62d3e2728cd634a9188a0ec642c34b35e5a85f",
+  "recovered_sha256": "69161612c653ee79f603b1901b62d3e2728cd634a9188a0ec642c34b35e5a85f",
+  "metrics": [
+    {
+      "tx_index": 0,
+      "sample": 61.01150131225586,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 1,
+      "sample": 7578.00146484375,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 2,
+      "sample": 15095.01953125,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 3,
+      "sample": 22612.0,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 4,
+      "sample": 30129.01953125,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 5,
+      "sample": 37646.03125,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 6,
+      "sample": 45162.96875,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 7,
+      "sample": 52679.9765625,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 8,
+      "sample": 60197.01171875,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 9,
+      "sample": 67714.0078125,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 10,
+      "sample": 75231.015625,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 11,
+      "sample": 82748.0078125,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 12,
+      "sample": 90265.0078125,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 13,
+      "sample": 97781.9765625,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 14,
+      "sample": 105298.984375,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 15,
+      "sample": 112816.015625,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 16,
+      "sample": 120332.984375,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 17,
+      "sample": 127850.0,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 18,
+      "sample": 135367.015625,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 19,
+      "sample": 142883.96875,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 20,
+      "sample": 150401.0,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 21,
+      "sample": 157917.984375,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 22,
+      "sample": 165435.0,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 23,
+      "sample": 172952.0,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 24,
+      "sample": 180469.0,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 25,
+      "sample": 187986.015625,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 26,
+      "sample": 195503.015625,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 27,
+      "sample": 203020.015625,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 28,
+      "sample": 210537.0,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 29,
+      "sample": 218054.015625,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 30,
+      "sample": 225570.984375,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 31,
+      "sample": 233088.0,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 32,
+      "sample": 240605.03125,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 33,
+      "sample": 248122.015625,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 34,
+      "sample": 255639.0,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 35,
+      "sample": 263156.0,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 36,
+      "sample": 270673.0,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 37,
+      "sample": 278189.96875,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 38,
+      "sample": 285707.0,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 39,
+      "sample": 293224.0,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 40,
+      "sample": 300741.0,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 41,
+      "sample": 308258.03125,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 42,
+      "sample": 315775.03125,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 43,
+      "sample": 323292.0,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 44,
+      "sample": 330809.0,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 45,
+      "sample": 338326.0,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 46,
+      "sample": 345843.0,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 47,
+      "sample": 353359.96875,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 48,
+      "sample": 360877.0,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 49,
+      "sample": 368394.0,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 50,
+      "sample": 375911.03125,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 51,
+      "sample": 383428.0,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 52,
+      "sample": 390945.0,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 53,
+      "sample": 398462.03125,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 54,
+      "sample": 405979.0,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 55,
+      "sample": 413495.96875,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 56,
+      "sample": 421013.0,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 57,
+      "sample": 428530.03125,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 58,
+      "sample": 436047.0,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 59,
+      "sample": 443564.03125,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 60,
+      "sample": 451081.0,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 61,
+      "sample": 458598.03125,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 62,
+      "sample": 466115.03125,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 63,
+      "sample": 473632.0,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 64,
+      "sample": 481149.0,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 65,
+      "sample": 488666.0,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 66,
+      "sample": 496183.0,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 67,
+      "sample": 503700.0,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 68,
+      "sample": 511217.0,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 69,
+      "sample": 518734.0,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 70,
+      "sample": 526251.0,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 71,
+      "sample": 533768.0,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 72,
+      "sample": 541285.0,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 73,
+      "sample": 548802.0,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 74,
+      "sample": 556319.0,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 75,
+      "sample": 563836.0,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 76,
+      "sample": 571353.0,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 77,
+      "sample": 578870.0,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 78,
+      "sample": 586387.0,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 79,
+      "sample": 593904.0,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 80,
+      "sample": 601421.0,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 81,
+      "sample": 608938.0,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    }
+  ],
+  "headless": false
+}
+GUI PASS: TX/RX images match; result window stays open

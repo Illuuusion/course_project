@@ -1,0 +1,12 @@
+.radio-env/
+.mamba/
+.tools/
+.venv/
+__pycache__/
+.pytest_cache/
+results/.*cache/
+results/.config/
+results/.state/
+results/.grc_hier/
+results/.tmp/
+*.pyc

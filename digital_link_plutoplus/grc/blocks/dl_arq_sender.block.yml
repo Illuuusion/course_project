@@ -1,0 +1,41 @@
+id: dl_arq_sender
+label: Stop-and-wait DATA / BPSK + RRC
+category: '[Digital Link Pluto+]'
+flags:
+- python
+parameters:
+- id: config_path
+  label: Config JSON
+  dtype: file_open
+  default: config/default.json
+- id: filename
+  label: Input file
+  dtype: file_open
+  default: examples/message.txt
+- id: timeout
+  label: ACK timeout (seconds)
+  dtype: real
+  default: '2.0'
+- id: max_attempts
+  label: Maximum attempts (including first)
+  dtype: int
+  default: '5'
+- id: pad_samples
+  label: IIO flush zeros
+  dtype: int
+  default: '0'
+- id: drop_first_seq
+  label: Drop first DATA attempt (-1=off)
+  dtype: int
+  default: '-1'
+inputs:
+- domain: message
+  id: ack
+  optional: false
+outputs:
+- domain: stream
+  dtype: complex
+templates:
+  imports: from digital_link import gr_arq as arq
+  make: arq.Transmitter(filename=${filename},config_path=${config_path},timeout=${timeout},max_attempts=${max_attempts},pad_samples=${pad_samples},drop_first_seq=${drop_first_seq})
+file_format: 1

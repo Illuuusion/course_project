@@ -1,0 +1,57 @@
+{
+  "method": "git diff --no-index against pre-task snapshot; no Git repository in workspace",
+  "files": [
+    {
+      "path": "README_RU.md",
+      "change": "modified"
+    },
+    {
+      "path": "docs/DEMO_RU.md",
+      "change": "added"
+    },
+    {
+      "path": "grc/01_link_simulation.grc",
+      "change": "modified"
+    },
+    {
+      "path": "grc/blocks/dl_text_monitor.block.yml",
+      "change": "added"
+    },
+    {
+      "path": "grc/generated/link_simulation.py",
+      "change": "modified"
+    },
+    {
+      "path": "scripts/build_grc.py",
+      "change": "modified"
+    },
+    {
+      "path": "scripts/export_demo_schema.py",
+      "change": "added"
+    },
+    {
+      "path": "scripts/prepare_demo.py",
+      "change": "added"
+    },
+    {
+      "path": "scripts/prepare_demo.sh",
+      "change": "added"
+    },
+    {
+      "path": "scripts/run_gr_simulation.py",
+      "change": "modified"
+    },
+    {
+      "path": "src/digital_link/demo_view.py",
+      "change": "added"
+    },
+    {
+      "path": "tests/test_demo.py",
+      "change": "added"
+    }
+  ],
+  "whitespace_errors": 0,
+  "five_image_hashes_verified": true,
+  "core_algorithms_unchanged": true,
+  "radio_schemes_unchanged": true
+}

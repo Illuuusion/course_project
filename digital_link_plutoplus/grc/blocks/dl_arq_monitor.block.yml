@@ -1,0 +1,25 @@
+id: dl_arq_monitor
+label: ARQ status / recovered file
+category: '[Digital Link Pluto+]'
+flags:
+- python
+parameters:
+- id: sender
+  label: Sender block name
+  dtype: string
+  default: ''''''
+- id: receiver
+  label: Receiver block name
+  dtype: string
+  default: ''''''
+- id: gui_hint
+  label: GUI Hint
+  dtype: gui_hint
+  hide: part
+templates:
+  imports: from digital_link.demo_view import ArqMonitor
+  make: 'ArqMonitor(sender=lambda: getattr(self, ${sender}, None),receiver=lambda:
+    getattr(self, ${receiver}, None),parent=self)
+
+    ${gui_hint() % ("self." + str(id))}'
+file_format: 1

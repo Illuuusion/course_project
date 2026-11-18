@@ -1,0 +1,16 @@
+# Local Python and GNU Radio environments
+.venv/
+venv/
+.radio-env/
+.mamba/
+.tools/
+
+# IDE, OS files, caches and local credentials
+.idea/
+.DS_Store
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+.env.*
+!.env.example

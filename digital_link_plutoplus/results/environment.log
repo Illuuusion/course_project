@@ -1,0 +1,57 @@
+arm64
+ProductName:		macOS
+ProductVersion:		26.7.1
+BuildVersion:		25G241
+{
+  "python": "3.11.18 (main, Oct 26 2026, 11:32:31) [Clang 21.1.8 ]",
+  "executable": "/Users/vanyaprotopopov/PycharmProjects/course_project/digital_link_plutoplus/.radio-env/bin/python",
+  "architecture": "arm64",
+  "platform": "macOS-26.7.1-arm64-arm-64bit",
+  "modules": {
+    "numpy": {
+      "status": "OK",
+      "version": "2.4.6",
+      "path": "/Users/vanyaprotopopov/PycharmProjects/course_project/digital_link_plutoplus/.radio-env/lib/python3.11/site-packages/numpy/__init__.py"
+    },
+    "scipy": {
+      "status": "OK",
+      "version": "1.17.1",
+      "path": "/Users/vanyaprotopopov/PycharmProjects/course_project/digital_link_plutoplus/.radio-env/lib/python3.11/site-packages/scipy/__init__.py"
+    },
+    "pytest": {
+      "status": "OK",
+      "version": "9.2.0",
+      "path": "/Users/vanyaprotopopov/PycharmProjects/course_project/digital_link_plutoplus/.radio-env/lib/python3.11/site-packages/pytest/__init__.py"
+    },
+    "matplotlib": {
+      "status": "OK",
+      "version": "3.11.2",
+      "path": "/Users/vanyaprotopopov/PycharmProjects/course_project/digital_link_plutoplus/.radio-env/lib/python3.11/site-packages/matplotlib/__init__.py"
+    },
+    "yaml": {
+      "status": "OK",
+      "version": "6.0.3",
+      "path": "/Users/vanyaprotopopov/PycharmProjects/course_project/digital_link_plutoplus/.radio-env/lib/python3.11/site-packages/yaml/__init__.py"
+    },
+    "gnuradio.gr": {
+      "status": "OK",
+      "version": "3.10.12.0",
+      "path": "/Users/vanyaprotopopov/PycharmProjects/course_project/digital_link_plutoplus/.radio-env/lib/python3.11/site-packages/gnuradio/gr/__init__.py"
+    },
+    "gnuradio.iio": {
+      "status": "OK",
+      "version": null,
+      "path": "/Users/vanyaprotopopov/PycharmProjects/course_project/digital_link_plutoplus/.radio-env/lib/python3.11/site-packages/gnuradio/iio/__init__.py"
+    },
+    "iio": {
+      "status": "OK",
+      "version": "(1, 0, 0, 'v1.0.0')",
+      "path": "/Users/vanyaprotopopov/PycharmProjects/course_project/digital_link_plutoplus/.radio-env/lib/python3.11/site-packages/iio/__init__.py"
+    }
+  },
+  "sw_vers": "/usr/bin/sw_vers",
+  "gnuradio-companion": "/Users/vanyaprotopopov/PycharmProjects/course_project/digital_link_plutoplus/.radio-env/bin/gnuradio-companion",
+  "grcc": "/Users/vanyaprotopopov/PycharmProjects/course_project/digital_link_plutoplus/.radio-env/bin/grcc",
+  "iio_info": "/Users/vanyaprotopopov/PycharmProjects/course_project/digital_link_plutoplus/.radio-env/bin/iio_info",
+  "sw_vers_output": "ProductName:\t\tmacOS\nProductVersion:\t\t26.7.1\nBuildVersion:\t\t25G241\n"
+}

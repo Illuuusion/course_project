@@ -1,0 +1,23 @@
+id: dl_packet_sink
+label: CRC-32 / reorder / recover file
+category: '[Digital Link Pluto+]'
+flags:
+- python
+parameters:
+- id: config_path
+  label: Config JSON
+  dtype: file_open
+  default: config/default.json
+- id: filename
+  label: Recovered file
+  dtype: file_save
+  default: results/grc_received.bin
+inputs:
+- domain: stream
+  dtype: byte
+  vlen: 82
+outputs: []
+templates:
+  imports: from digital_link import gr_blocks as dl
+  make: dl.PacketSink(filename=${filename},config_path=${config_path})
+file_format: 1

@@ -1,0 +1,18 @@
+<<< Welcome to GNU Radio Companion Compiler 3.10.12.0 >>>
+
+Block paths:
+	/Users/vanyaprotopopov/PycharmProjects/course_project/digital_link_plutoplus/results/.grc_hier
+	/Users/vanyaprotopopov/PycharmProjects/course_project/digital_link_plutoplus/grc/blocks
+	/Users/vanyaprotopopov/PycharmProjects/course_project/digital_link_plutoplus/.radio-env/share/gnuradio/grc/blocks
+
+>>> Loading: /Users/vanyaprotopopov/PycharmProjects/course_project/digital_link_plutoplus/grc/01_link_simulation.grc
+>>> Generating: /Users/vanyaprotopopov/PycharmProjects/course_project/digital_link_plutoplus/grc/generated/link_simulation.py
+>>> Warning: The block 'demo_throttle' is deprecated.
+
+>>> Loading: /Users/vanyaprotopopov/PycharmProjects/course_project/digital_link_plutoplus/grc/02_pluto_tx.grc
+>>> Generating: /Users/vanyaprotopopov/PycharmProjects/course_project/digital_link_plutoplus/grc/generated/pluto_tx.py
+>>> Warning: This flow graph may not have flow control: no audio or RF hardware blocks found. Add a Misc->Throttle block to your flow graph to avoid CPU congestion.
+
+>>> Loading: /Users/vanyaprotopopov/PycharmProjects/course_project/digital_link_plutoplus/grc/03_pluto_rx.grc
+>>> Generating: /Users/vanyaprotopopov/PycharmProjects/course_project/digital_link_plutoplus/grc/generated/pluto_rx.py
+>>> Warning: This flow graph may not have flow control: no audio or RF hardware blocks found. Add a Misc->Throttle block to your flow graph to avoid CPU congestion.

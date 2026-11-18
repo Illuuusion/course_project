@@ -1,0 +1,16 @@
+{
+  "test_type": "Generated graph wiring with memory substitutes; NO HARDWARE",
+  "rf_tx": "OFF",
+  "generated_tx_default_guard": "PASS: refused before IIO context creation",
+  "tx": {
+    "status": "PASS",
+    "samples": 362565,
+    "matches_core_waveform": true
+  },
+  "rx": {
+    "status": "PASS",
+    "valid_packets": 9,
+    "source_sha256": "94b5e66a32e684548e50b52c59c20b6f1a9766ff624d8c976d347eb41e7f2c62",
+    "recovered_sha256": "94b5e66a32e684548e50b52c59c20b6f1a9766ff624d8c976d347eb41e7f2c62"
+  }
+}

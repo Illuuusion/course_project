@@ -1,0 +1,27 @@
+buffer_double_mapped :warning: allocate_buffer: tried to allocate   79 items of size 820. Due to alignment requirements   4096 were allocated.  If this isn't OK, consider padding   your structure to a power-of-two bytes.   On this platform, our allocation granularity is 16384 bytes.
+buffer_double_mapped :warning: allocate_buffer: tried to allocate   799 items of size 82. Due to alignment requirements   8192 were allocated.  If this isn't OK, consider padding   your structure to a power-of-two bytes.   On this platform, our allocation granularity is 16384 bytes.
+buffer_double_mapped :warning: allocate_buffer: tried to allocate   35 items of size 1836. Due to alignment requirements   4096 were allocated.  If this isn't OK, consider padding   your structure to a power-of-two bytes.   On this platform, our allocation granularity is 16384 bytes.
+buffer_double_mapped :warning: allocate_buffer: tried to allocate   39 items of size 1644. Due to alignment requirements   4096 were allocated.  If this isn't OK, consider padding   your structure to a power-of-two bytes.   On this platform, our allocation granularity is 16384 bytes.
+buffer_double_mapped :warning: allocate_buffer: tried to allocate   79 items of size 820. Due to alignment requirements   4096 were allocated.  If this isn't OK, consider padding   your structure to a power-of-two bytes.   On this platform, our allocation granularity is 16384 bytes.
+buffer_double_mapped :warning: allocate_buffer: tried to allocate   79 items of size 820. Due to alignment requirements   4096 were allocated.  If this isn't OK, consider padding   your structure to a power-of-two bytes.   On this platform, our allocation granularity is 16384 bytes.
+buffer_double_mapped :warning: allocate_buffer: tried to allocate   35 items of size 1836. Due to alignment requirements   4096 were allocated.  If this isn't OK, consider padding   your structure to a power-of-two bytes.   On this platform, our allocation granularity is 16384 bytes.
+buffer_double_mapped :warning: allocate_buffer: tried to allocate   4 items of size 14688. Due to alignment requirements   512 were allocated.  If this isn't OK, consider padding   your structure to a power-of-two bytes.   On this platform, our allocation granularity is 16384 bytes.
+buffer_double_mapped :warning: allocate_buffer: tried to allocate   79 items of size 820. Due to alignment requirements   4096 were allocated.  If this isn't OK, consider padding   your structure to a power-of-two bytes.   On this platform, our allocation granularity is 16384 bytes.
+buffer_double_mapped :warning: allocate_buffer: tried to allocate   799 items of size 82. Due to alignment requirements   8192 were allocated.  If this isn't OK, consider padding   your structure to a power-of-two bytes.   On this platform, our allocation granularity is 16384 bytes.
+buffer_double_mapped :warning: allocate_buffer: tried to allocate   39 items of size 1644. Due to alignment requirements   4096 were allocated.  If this isn't OK, consider padding   your structure to a power-of-two bytes.   On this platform, our allocation granularity is 16384 bytes.
+{
+  "test_type": "Generated graph wiring with memory substitutes; NO HARDWARE",
+  "rf_tx": "OFF",
+  "generated_tx_default_guard": "PASS: refused before IIO context creation",
+  "tx": {
+    "status": "PASS",
+    "samples": 362565,
+    "matches_core_waveform": true
+  },
+  "rx": {
+    "status": "PASS",
+    "valid_packets": 9,
+    "source_sha256": "94b5e66a32e684548e50b52c59c20b6f1a9766ff624d8c976d347eb41e7f2c62",
+    "recovered_sha256": "94b5e66a32e684548e50b52c59c20b6f1a9766ff624d8c976d347eb41e7f2c62"
+  }
+}

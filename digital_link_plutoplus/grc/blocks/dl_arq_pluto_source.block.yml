@@ -1,0 +1,34 @@
+id: dl_arq_pluto_source
+label: Pluto+ ARQ RX / check TX authorization
+category: '[Digital Link Pluto+]'
+flags:
+- python
+parameters:
+- id: config_path
+  label: Config JSON
+  dtype: file_open
+  default: config/default.json
+- id: uri
+  label: IIO URI
+  dtype: string
+  default: ''''''
+- id: frequency
+  label: RX frequency
+  dtype: int
+  default: '915000000'
+- id: bandwidth
+  label: RX bandwidth
+  dtype: int
+  default: '1000000'
+- id: sample_rate
+  label: Sample rate
+  dtype: int
+  default: '2000000'
+inputs: []
+outputs:
+- domain: stream
+  dtype: complex
+templates:
+  imports: from digital_link import pluto
+  make: pluto.make_arq_source(uri=${uri},frequency=${frequency},bandwidth=${bandwidth},sample_rate=${sample_rate})
+file_format: 1

@@ -1,0 +1,22 @@
+id: dl_conv
+label: Convolutional K=3 R=1/2 (7,5) + tail 00
+category: '[Digital Link Pluto+]'
+flags:
+- python
+parameters:
+- id: config_path
+  label: Config JSON
+  dtype: file_open
+  default: config/default.json
+inputs:
+- domain: stream
+  dtype: byte
+  vlen: 820
+outputs:
+- domain: stream
+  dtype: byte
+  vlen: 1644
+templates:
+  imports: from digital_link import gr_blocks as dl
+  make: dl.ConvolutionalEncode(config_path=${config_path})
+file_format: 1

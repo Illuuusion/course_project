@@ -1,0 +1,26 @@
+id: dl_pluto_sink
+label: Pluto+ IIO Sink / RF TX OFF by default
+category: '[Digital Link Pluto+]'
+flags:
+- python
+parameters:
+- id: config_path
+  label: Config JSON
+  dtype: file_open
+  default: config/default.json
+- id: uri
+  label: IIO URI (empty=discover)
+  dtype: string
+  default: ''''''
+- id: sample_rate
+  label: Sample rate
+  dtype: int
+  default: '2000000'
+inputs:
+- domain: stream
+  dtype: complex
+outputs: []
+templates:
+  imports: from digital_link import pluto
+  make: pluto.make_sink(uri=${uri},sample_rate=${sample_rate})
+file_format: 1

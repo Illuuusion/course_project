@@ -1,0 +1,16 @@
+{
+  "status": "FAIL",
+  "rf_tx": "OFF / software channels only",
+  "complete": false,
+  "retry_limit_reached": true,
+  "acknowledged_packets": 0,
+  "total_packets": 2,
+  "transmissions": 1,
+  "retransmissions": 0,
+  "injected_data_losses": 1,
+  "injected_ack_losses": 0,
+  "duplicates": 0,
+  "files_written": 0,
+  "source_sha256": "b2c743adb900a56ef23c86697f678e317cbadbcdfc35fb46d73198b3fd199368",
+  "recovered_sha256": null
+}

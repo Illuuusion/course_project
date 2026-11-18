@@ -1,0 +1,112 @@
+<<< Welcome to GNU Radio Companion Compiler 3.10.12.0 >>>
+
+Block paths:
+	/Users/vanyaprotopopov/PycharmProjects/course_project/digital_link_plutoplus/results/.grc_hier
+	/Users/vanyaprotopopov/PycharmProjects/course_project/digital_link_plutoplus/grc/blocks
+	/Users/vanyaprotopopov/PycharmProjects/course_project/digital_link_plutoplus/.radio-env/share/gnuradio/grc/blocks
+
+>>> Loading: /Users/vanyaprotopopov/PycharmProjects/course_project/digital_link_plutoplus/grc/01_link_simulation.grc
+>>> Generating: /Users/vanyaprotopopov/PycharmProjects/course_project/digital_link_plutoplus/grc/generated/link_simulation.py
+
+>>> Loading: /Users/vanyaprotopopov/PycharmProjects/course_project/digital_link_plutoplus/grc/02_pluto_tx.grc
+>>> Generating: /Users/vanyaprotopopov/PycharmProjects/course_project/digital_link_plutoplus/grc/generated/pluto_tx.py
+>>> Warning: This flow graph may not have flow control: no audio or RF hardware blocks found. Add a Misc->Throttle block to your flow graph to avoid CPU congestion.
+
+>>> Loading: /Users/vanyaprotopopov/PycharmProjects/course_project/digital_link_plutoplus/grc/03_pluto_rx.grc
+>>> Generating: /Users/vanyaprotopopov/PycharmProjects/course_project/digital_link_plutoplus/grc/generated/pluto_rx.py
+>>> Warning: This flow graph may not have flow control: no audio or RF hardware blocks found. Add a Misc->Throttle block to your flow graph to avoid CPU congestion.
+buffer_double_mapped :warning: allocate_buffer: tried to allocate   79 items of size 820. Due to alignment requirements   4096 were allocated.  If this isn't OK, consider padding   your structure to a power-of-two bytes.   On this platform, our allocation granularity is 16384 bytes.
+buffer_double_mapped :warning: allocate_buffer: tried to allocate   35 items of size 1836. Due to alignment requirements   4096 were allocated.  If this isn't OK, consider padding   your structure to a power-of-two bytes.   On this platform, our allocation granularity is 16384 bytes.
+buffer_double_mapped :warning: allocate_buffer: tried to allocate   4 items of size 14688. Due to alignment requirements   512 were allocated.  If this isn't OK, consider padding   your structure to a power-of-two bytes.   On this platform, our allocation granularity is 16384 bytes.
+buffer_double_mapped :warning: allocate_buffer: tried to allocate   79 items of size 820. Due to alignment requirements   4096 were allocated.  If this isn't OK, consider padding   your structure to a power-of-two bytes.   On this platform, our allocation granularity is 16384 bytes.
+buffer_double_mapped :warning: allocate_buffer: tried to allocate   799 items of size 82. Due to alignment requirements   8192 were allocated.  If this isn't OK, consider padding   your structure to a power-of-two bytes.   On this platform, our allocation granularity is 16384 bytes.
+buffer_double_mapped :warning: allocate_buffer: tried to allocate   79 items of size 820. Due to alignment requirements   4096 were allocated.  If this isn't OK, consider padding   your structure to a power-of-two bytes.   On this platform, our allocation granularity is 16384 bytes.
+buffer_double_mapped :warning: allocate_buffer: tried to allocate   799 items of size 82. Due to alignment requirements   8192 were allocated.  If this isn't OK, consider padding   your structure to a power-of-two bytes.   On this platform, our allocation granularity is 16384 bytes.
+buffer_double_mapped :warning: allocate_buffer: tried to allocate   35 items of size 1836. Due to alignment requirements   4096 were allocated.  If this isn't OK, consider padding   your structure to a power-of-two bytes.   On this platform, our allocation granularity is 16384 bytes.
+buffer_double_mapped :warning: allocate_buffer: tried to allocate   39 items of size 1644. Due to alignment requirements   4096 were allocated.  If this isn't OK, consider padding   your structure to a power-of-two bytes.   On this platform, our allocation granularity is 16384 bytes.
+buffer_double_mapped :warning: allocate_buffer: tried to allocate   39 items of size 1644. Due to alignment requirements   4096 were allocated.  If this isn't OK, consider padding   your structure to a power-of-two bytes.   On this platform, our allocation granularity is 16384 bytes.
+buffer_double_mapped :warning: allocate_buffer: tried to allocate   79 items of size 820. Due to alignment requirements   4096 were allocated.  If this isn't OK, consider padding   your structure to a power-of-two bytes.   On this platform, our allocation granularity is 16384 bytes.
+{
+  "status": "PASS",
+  "gnuradio": "3.10.12.0",
+  "python": "3.11.18 (main, Oct 26 2026, 11:32:31) [Clang 21.1.8 ]",
+  "input": "examples/payload.bin",
+  "output": "results/demo_finite_binary.bin",
+  "noise_voltage": 0.18,
+  "valid_packets": 9,
+  "crc_failed_at_packet_sink": 0,
+  "tx_packets": 9,
+  "lost_packets": 0,
+  "per": 0.0,
+  "invalid_5b_frames": 0,
+  "sync_rejected": 0,
+  "acquired_frames": 9,
+  "source_sha256": "94b5e66a32e684548e50b52c59c20b6f1a9766ff624d8c976d347eb41e7f2c62",
+  "recovered_sha256": "94b5e66a32e684548e50b52c59c20b6f1a9766ff624d8c976d347eb41e7f2c62",
+  "metrics": [
+    {
+      "tx_index": 0,
+      "sample": 60.961544036865234,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 1,
+      "sample": 7577.98486328125,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 2,
+      "sample": 15095.02734375,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 3,
+      "sample": 22612.021484375,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 4,
+      "sample": 30128.99609375,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 5,
+      "sample": 37645.98828125,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 6,
+      "sample": 45163.0234375,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 7,
+      "sample": 52679.9609375,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    },
+    {
+      "tx_index": 8,
+      "sample": 60197.01953125,
+      "ber_pre": 0.0,
+      "ber_post": 0.0,
+      "per": 0.0
+    }
+  ],
+  "headless": true
+}

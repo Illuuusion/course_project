@@ -1,0 +1,7 @@
+{
+  "rf_tx": "OFF",
+  "contexts": [],
+  "diagnostics": [
+    "ip discovery unavailable: exit=-6, ERROR: DNS SD: CFNetServiceBrowserSearchForServices failed (domain = 10, error = -72000)"
+  ]
+}

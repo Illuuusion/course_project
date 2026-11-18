@@ -1,0 +1,29 @@
+id: dl_synchronize
+label: Matched RRC / timing / CFO / phase / decisions
+category: '[Digital Link Pluto+]'
+flags:
+- python
+parameters:
+- id: config_path
+  label: Config JSON
+  dtype: file_open
+  default: config/default.json
+inputs:
+- domain: stream
+  dtype: complex
+outputs:
+- domain: stream
+  dtype: byte
+  vlen: 1836
+  label: bits
+- domain: stream
+  dtype: complex
+  vlen: 1836
+  label: symbols
+- domain: stream
+  dtype: float
+  label: sample
+templates:
+  imports: from digital_link import gr_blocks as dl
+  make: dl.Synchronize(config_path=${config_path})
+file_format: 1

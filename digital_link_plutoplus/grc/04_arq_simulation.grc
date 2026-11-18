@@ -1,0 +1,499 @@
+options:
+  parameters:
+    id: arq_simulation
+    title: Stop-and-wait ARQ / simulation
+    output_language: python
+    generate_options: qt_gui
+    run: 'True'
+    run_options: run
+    catch_exceptions: 'True'
+    description: DATA and ACK over BPSK; timeout retransmission
+    author: Course project
+  states:
+    coordinate:
+    - 8
+    - 8
+blocks:
+- name: project_paths
+  id: import
+  parameters:
+    imports: from digital_link.paths import project_path
+  states:
+    coordinate:
+    - 16
+    - 8
+    rotation: 0
+    state: enabled
+- name: input_file
+  id: parameter
+  parameters:
+    value: project_path('examples/message.txt')
+    type: str
+  states:
+    coordinate:
+    - 240
+    - 8
+    rotation: 0
+    state: enabled
+- name: output_file
+  id: parameter
+  parameters:
+    value: project_path('results/arq_received.bin')
+    type: str
+  states:
+    coordinate:
+    - 490
+    - 8
+    rotation: 0
+    state: enabled
+- name: config_path
+  id: parameter
+  parameters:
+    value: project_path('config/default.json')
+    type: str
+  states:
+    coordinate:
+    - 740
+    - 8
+    rotation: 0
+    state: enabled
+- name: ack_timeout
+  id: parameter
+  parameters:
+    value: '5.0'
+    type: eng_float
+  states:
+    coordinate:
+    - 990
+    - 8
+    rotation: 0
+    state: enabled
+- name: max_attempts
+  id: parameter
+  parameters:
+    value: '5'
+    type: int
+  states:
+    coordinate:
+    - 1240
+    - 8
+    rotation: 0
+    state: enabled
+- name: noise_voltage
+  id: parameter
+  parameters:
+    value: '0.10'
+    type: eng_float
+  states:
+    coordinate:
+    - 240
+    - 105
+    rotation: 0
+    state: enabled
+- name: ack_noise_voltage
+  id: parameter
+  parameters:
+    value: '0.10'
+    type: eng_float
+  states:
+    coordinate:
+    - 490
+    - 105
+    rotation: 0
+    state: enabled
+- name: drop_data_seq
+  id: parameter
+  parameters:
+    value: '1'
+    type: int
+  states:
+    coordinate:
+    - 740
+    - 105
+    rotation: 0
+    state: enabled
+- name: drop_ack_seq
+  id: parameter
+  parameters:
+    value: '0'
+    type: int
+  states:
+    coordinate:
+    - 990
+    - 105
+    rotation: 0
+    state: enabled
+- name: arq_sender
+  id: dl_arq_sender
+  parameters:
+    config_path: config_path
+    filename: input_file
+    timeout: ack_timeout
+    max_attempts: max_attempts
+    pad_samples: '0'
+    drop_first_seq: drop_data_seq
+  states:
+    coordinate:
+    - 16
+    - 240
+    rotation: 0
+    state: enabled
+- name: ack_transmitter
+  id: dl_arq_ack_tx
+  parameters:
+    config_path: config_path
+    pad_samples: '0'
+    drop_first_seq: drop_ack_seq
+  states:
+    coordinate:
+    - 16
+    - 800
+    rotation: 0
+    state: enabled
+- name: data_throttle
+  id: blocks_throttle2
+  parameters:
+    type: complex
+    samples_per_second: '24000'
+    vlen: '1'
+    limit: time
+    maximum: '0.05'
+  states:
+    coordinate:
+    - 16
+    - 400
+    rotation: 0
+    state: enabled
+- name: data_channel
+  id: channels_channel_model
+  parameters:
+    noise_voltage: noise_voltage
+    freq_offset: '0.0007'
+    epsilon: '1.0'
+    taps: '[1+0j]'
+    seed: '20261030'
+    block_tags: 'False'
+  states:
+    coordinate:
+    - 16
+    - 550
+    rotation: 0
+    state: enabled
+- name: ack_throttle
+  id: blocks_throttle2
+  parameters:
+    type: complex
+    samples_per_second: '24000'
+    vlen: '1'
+    limit: time
+    maximum: '0.05'
+  states:
+    coordinate:
+    - 16
+    - 980
+    rotation: 0
+    state: enabled
+- name: ack_channel
+  id: channels_channel_model
+  parameters:
+    noise_voltage: ack_noise_voltage
+    freq_offset: '0.0007'
+    epsilon: '1.0'
+    taps: '[1+0j]'
+    seed: '20261031'
+    block_tags: 'False'
+  states:
+    coordinate:
+    - 16
+    - 1130
+    rotation: 0
+    state: enabled
+- name: data_sync
+  id: dl_synchronize
+  parameters:
+    config_path: config_path
+  states:
+    coordinate:
+    - 300
+    - 400
+    rotation: 0
+    state: enabled
+- name: data_deframe
+  id: dl_deframe
+  parameters:
+    config_path: config_path
+  states:
+    coordinate:
+    - 580
+    - 400
+    rotation: 0
+    state: enabled
+- name: data_viterbi
+  id: dl_viterbi
+  parameters:
+    config_path: config_path
+  states:
+    coordinate:
+    - 830
+    - 400
+    rotation: 0
+    state: enabled
+- name: data_pn
+  id: dl_descramble
+  parameters:
+    config_path: config_path
+  states:
+    coordinate:
+    - 1080
+    - 400
+    rotation: 0
+    state: enabled
+- name: data_4b
+  id: dl_5b4b
+  parameters:
+    config_path: config_path
+  states:
+    coordinate:
+    - 1330
+    - 400
+    rotation: 0
+    state: enabled
+- name: recovered_file
+  id: dl_arq_receiver
+  parameters:
+    config_path: config_path
+    filename: output_file
+    ack_only: 'False'
+  states:
+    coordinate:
+    - 1580
+    - 400
+    rotation: 0
+    state: enabled
+- name: data_discard_1
+  id: blocks_null_sink
+  parameters:
+    type: complex
+    vlen: '1836'
+  states:
+    coordinate:
+    - 300
+    - 590
+    rotation: 0
+    state: enabled
+- name: data_discard_2
+  id: blocks_null_sink
+  parameters:
+    type: float
+    vlen: '1'
+  states:
+    coordinate:
+    - 300
+    - 660
+    rotation: 0
+    state: enabled
+- name: ack_sync
+  id: dl_synchronize
+  parameters:
+    config_path: config_path
+  states:
+    coordinate:
+    - 300
+    - 980
+    rotation: 0
+    state: enabled
+- name: ack_deframe
+  id: dl_deframe
+  parameters:
+    config_path: config_path
+  states:
+    coordinate:
+    - 580
+    - 980
+    rotation: 0
+    state: enabled
+- name: ack_viterbi
+  id: dl_viterbi
+  parameters:
+    config_path: config_path
+  states:
+    coordinate:
+    - 830
+    - 980
+    rotation: 0
+    state: enabled
+- name: ack_pn
+  id: dl_descramble
+  parameters:
+    config_path: config_path
+  states:
+    coordinate:
+    - 1080
+    - 980
+    rotation: 0
+    state: enabled
+- name: ack_4b
+  id: dl_5b4b
+  parameters:
+    config_path: config_path
+  states:
+    coordinate:
+    - 1330
+    - 980
+    rotation: 0
+    state: enabled
+- name: ack_receiver
+  id: dl_arq_receiver
+  parameters:
+    config_path: config_path
+    filename: output_file
+    ack_only: 'True'
+  states:
+    coordinate:
+    - 1580
+    - 980
+    rotation: 0
+    state: enabled
+- name: ack_discard_1
+  id: blocks_null_sink
+  parameters:
+    type: complex
+    vlen: '1836'
+  states:
+    coordinate:
+    - 300
+    - 1170
+    rotation: 0
+    state: enabled
+- name: ack_discard_2
+  id: blocks_null_sink
+  parameters:
+    type: float
+    vlen: '1'
+  states:
+    coordinate:
+    - 300
+    - 1240
+    rotation: 0
+    state: enabled
+- name: arq_monitor
+  id: dl_arq_monitor
+  parameters:
+    sender: '''arq_sender'''
+    receiver: '''recovered_file'''
+    gui_hint: 0,0,1,1
+  states:
+    coordinate:
+    - 16
+    - 1200
+    rotation: 0
+    state: enabled
+- name: protocol_note
+  id: note
+  parameters:
+    note: ARQ / DATA → ACK → next DATA
+    comment: 'Один пакет в полёте; CRC → ACK; тайм-аут → повтор; лимит попыток → ошибка.
+
+      DATA и ACK используют одинаковые 4B/5B → PN → FEC → BPSK/RRC.
+
+      Симуляция: первая передача DATA seq=1 и ACK seq=0 потеряны специально.
+
+      Pluto: оба узла передают; DATA 915 MHz, ACK 916 MHz; RF TX OFF без разрешения.'
+  states:
+    coordinate:
+    - 16
+    - 1350
+    rotation: 0
+    state: enabled
+connections:
+- - arq_sender
+  - '0'
+  - data_throttle
+  - '0'
+- - data_throttle
+  - '0'
+  - data_channel
+  - '0'
+- - ack_transmitter
+  - '0'
+  - ack_throttle
+  - '0'
+- - ack_throttle
+  - '0'
+  - ack_channel
+  - '0'
+- - data_channel
+  - '0'
+  - data_sync
+  - '0'
+- - data_sync
+  - '0'
+  - data_deframe
+  - '0'
+- - data_deframe
+  - '0'
+  - data_viterbi
+  - '0'
+- - data_viterbi
+  - '0'
+  - data_pn
+  - '0'
+- - data_pn
+  - '0'
+  - data_4b
+  - '0'
+- - data_4b
+  - '0'
+  - recovered_file
+  - '0'
+- - data_sync
+  - '1'
+  - data_discard_1
+  - '0'
+- - data_sync
+  - '2'
+  - data_discard_2
+  - '0'
+- - ack_channel
+  - '0'
+  - ack_sync
+  - '0'
+- - ack_sync
+  - '0'
+  - ack_deframe
+  - '0'
+- - ack_deframe
+  - '0'
+  - ack_viterbi
+  - '0'
+- - ack_viterbi
+  - '0'
+  - ack_pn
+  - '0'
+- - ack_pn
+  - '0'
+  - ack_4b
+  - '0'
+- - ack_4b
+  - '0'
+  - ack_receiver
+  - '0'
+- - ack_sync
+  - '1'
+  - ack_discard_1
+  - '0'
+- - ack_sync
+  - '2'
+  - ack_discard_2
+  - '0'
+- - ack_receiver
+  - ack
+  - arq_sender
+  - ack
+- - recovered_file
+  - ack
+  - ack_transmitter
+  - ack
+metadata:
+  file_format: 1
+  grc_version: 3.10.12.0

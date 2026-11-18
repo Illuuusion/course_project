@@ -1,0 +1,8 @@
+iio_info version: 1.0.0 (git tag:v1.0.0)
+Libiio version: 1.0.0 (git tag: v1.0.0) backends: ip usb xml
+No IIO context found.
+{
+  "rf_tx": "OFF",
+  "contexts": [],
+  "diagnostics": []
+}

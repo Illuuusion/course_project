@@ -1,0 +1,45 @@
+<<< Welcome to GNU Radio Companion Compiler 3.10.12.0 >>>
+
+Block paths:
+	/Users/vanyaprotopopov/PycharmProjects/course_project/digital_link_plutoplus/results/.grc_hier
+	/Users/vanyaprotopopov/PycharmProjects/course_project/digital_link_plutoplus/grc/blocks
+	/Users/vanyaprotopopov/PycharmProjects/course_project/digital_link_plutoplus/.radio-env/share/gnuradio/grc/blocks
+
+>>> Loading: /Users/vanyaprotopopov/PycharmProjects/course_project/digital_link_plutoplus/grc/01_link_simulation.grc
+>>> Generating: /Users/vanyaprotopopov/PycharmProjects/course_project/digital_link_plutoplus/grc/generated/link_simulation.py
+
+>>> Loading: /Users/vanyaprotopopov/PycharmProjects/course_project/digital_link_plutoplus/grc/02_pluto_tx.grc
+>>> Generating: /Users/vanyaprotopopov/PycharmProjects/course_project/digital_link_plutoplus/grc/generated/pluto_tx.py
+>>> Warning: This flow graph may not have flow control: no audio or RF hardware blocks found. Add a Misc->Throttle block to your flow graph to avoid CPU congestion.
+
+>>> Loading: /Users/vanyaprotopopov/PycharmProjects/course_project/digital_link_plutoplus/grc/03_pluto_rx.grc
+>>> Generating: /Users/vanyaprotopopov/PycharmProjects/course_project/digital_link_plutoplus/grc/generated/pluto_rx.py
+>>> Warning: This flow graph may not have flow control: no audio or RF hardware blocks found. Add a Misc->Throttle block to your flow graph to avoid CPU congestion.
+
+(export_demo_schema.py:71076): Gdk-WARNING **: 20:17:36.165: Failed to initialize CVDisplayLink!
+2026-10-30 20:17:36.212 python[71076:4346991] Error received in message reply handler: Connection invalid
+2026-10-30 20:17:36.212 python[71076:4346993] Connection Invalid error for service com.apple.hiservices-xpcservice.
+2026-10-30 20:17:36.394 python[71076:4346991] Failure on line 688 in function id scheduleApplicationNotification(LSNotificationCode, NSWorkspaceNotificationCenter *): noErr == _LSModifyNotification(notificationID, 1, &code, 0, NULL, NULL, NULL)
+sysctlbyname for kern.hv_vmm_present failed with status -1<<< Welcome to GNU Radio Companion 3.10.12.0 >>>
+
+Block paths:
+	/Users/vanyaprotopopov/PycharmProjects/course_project/digital_link_plutoplus/results/.grc_hier
+	/Users/vanyaprotopopov/PycharmProjects/course_project/digital_link_plutoplus/grc/blocks
+	/Users/vanyaprotopopov/PycharmProjects/course_project/digital_link_plutoplus/.radio-env/share/gnuradio/grc/blocks
+
+Loading: "/Users/vanyaprotopopov/PycharmProjects/course_project/digital_link_plutoplus/grc/01_link_simulation.grc"
+>>> Done
+Companion renderer: results/demo/01_flowgraph.png
+This plugin does not support propagateSizeHints()
+buffer_double_mapped :warning: allocate_buffer: tried to allocate   79 items of size 820. Due to alignment requirements   4096 were allocated.  If this isn't OK, consider padding   your structure to a power-of-two bytes.   On this platform, our allocation granularity is 16384 bytes.
+buffer_double_mapped :warning: allocate_buffer: tried to allocate   35 items of size 1836. Due to alignment requirements   4096 were allocated.  If this isn't OK, consider padding   your structure to a power-of-two bytes.   On this platform, our allocation granularity is 16384 bytes.
+buffer_double_mapped :warning: allocate_buffer: tried to allocate   4 items of size 14688. Due to alignment requirements   512 were allocated.  If this isn't OK, consider padding   your structure to a power-of-two bytes.   On this platform, our allocation granularity is 16384 bytes.
+buffer_double_mapped :warning: allocate_buffer: tried to allocate   79 items of size 820. Due to alignment requirements   4096 were allocated.  If this isn't OK, consider padding   your structure to a power-of-two bytes.   On this platform, our allocation granularity is 16384 bytes.
+buffer_double_mapped :warning: allocate_buffer: tried to allocate   799 items of size 82. Due to alignment requirements   8192 were allocated.  If this isn't OK, consider padding   your structure to a power-of-two bytes.   On this platform, our allocation granularity is 16384 bytes.
+buffer_double_mapped :warning: allocate_buffer: tried to allocate   79 items of size 820. Due to alignment requirements   4096 were allocated.  If this isn't OK, consider padding   your structure to a power-of-two bytes.   On this platform, our allocation granularity is 16384 bytes.
+buffer_double_mapped :warning: allocate_buffer: tried to allocate   799 items of size 82. Due to alignment requirements   8192 were allocated.  If this isn't OK, consider padding   your structure to a power-of-two bytes.   On this platform, our allocation granularity is 16384 bytes.
+buffer_double_mapped :warning: allocate_buffer: tried to allocate   35 items of size 1836. Due to alignment requirements   4096 were allocated.  If this isn't OK, consider padding   your structure to a power-of-two bytes.   On this platform, our allocation granularity is 16384 bytes.
+buffer_double_mapped :warning: allocate_buffer: tried to allocate   39 items of size 1644. Due to alignment requirements   4096 were allocated.  If this isn't OK, consider padding   your structure to a power-of-two bytes.   On this platform, our allocation granularity is 16384 bytes.
+buffer_double_mapped :warning: allocate_buffer: tried to allocate   39 items of size 1644. Due to alignment requirements   4096 were allocated.  If this isn't OK, consider padding   your structure to a power-of-two bytes.   On this platform, our allocation granularity is 16384 bytes.
+buffer_double_mapped :warning: allocate_buffer: tried to allocate   79 items of size 820. Due to alignment requirements   4096 were allocated.  If this isn't OK, consider padding   your structure to a power-of-two bytes.   On this platform, our allocation granularity is 16384 bytes.
+PASS: five real-result figures, byte-exact UTF-8, live noise change and recovery; results/demo/manifest.json

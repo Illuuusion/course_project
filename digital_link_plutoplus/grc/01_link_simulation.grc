@@ -1,0 +1,987 @@
+options:
+  parameters:
+    author: Course project
+    catch_exceptions: 'True'
+    category: '[GRC Hier Blocks]'
+    cmake_opt: ''
+    comment: ''
+    copyright: ''
+    description: 4B/5B -> PN -> K3 (7,5) -> BPSK/RRC; packet CRC32; project local
+      blocks
+    gen_cmake: 'On'
+    gen_linking: dynamic
+    generate_options: qt_gui
+    hier_block_src_path: '.:'
+    id: link_simulation
+    max_nouts: '0'
+    output_language: python
+    placement: (0,0)
+    qt_qss_theme: ''
+    realtime_scheduling: ''
+    run: 'True'
+    run_command: '{python} -u {filename}'
+    run_options: run
+    sizing_mode: fixed
+    thread_safe_setters: ''
+    title: Digital Link / BPSK Simulation
+    window_size: (1000,1000)
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [8, 8]
+    rotation: 0
+    state: enabled
+
+blocks:
+- name: cfo
+  id: variable
+  parameters:
+    comment: ''
+    value: '0.0007'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1480, 8]
+    rotation: 0
+    state: enabled
+- name: frame_symbols
+  id: variable
+  parameters:
+    comment: ''
+    value: '1836'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [420, 8]
+    rotation: 0
+    state: enabled
+- name: noise_voltage
+  id: variable_qtgui_range
+  parameters:
+    comment: ''
+    gui_hint: 0,0,1,2
+    label: 'Noise voltage (not Eb/N0): 0.10 low / 0.65 high'
+    min_len: '200'
+    orient: QtCore.Qt.Horizontal
+    rangeType: float
+    start: '0.0'
+    step: '0.01'
+    stop: '1.0'
+    value: '0.18'
+    widget: counter_slider
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1260, 8]
+    rotation: 0
+    state: enabled
+- name: samp_rate
+  id: variable
+  parameters:
+    comment: ''
+    value: '2000000'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [240, 8]
+    rotation: 0
+    state: enabled
+- name: ber_display
+  id: qtgui_number_sink
+  parameters:
+    affinity: ''
+    alias: ''
+    autoscale: 'False'
+    avg: '0'
+    color1: ("black", "black")
+    color10: ("black", "black")
+    color2: ("black", "black")
+    color3: ("black", "black")
+    color4: ("black", "black")
+    color5: ("black", "black")
+    color6: ("black", "black")
+    color7: ("black", "black")
+    color8: ("black", "black")
+    color9: ("black", "black")
+    comment: ''
+    factor1: '1'
+    factor10: '1'
+    factor2: '1'
+    factor3: '1'
+    factor4: '1'
+    factor5: '1'
+    factor6: '1'
+    factor7: '1'
+    factor8: '1'
+    factor9: '1'
+    graph_type: qtgui.NUM_GRAPH_HORIZ
+    gui_hint: 3,0,1,2
+    label1: BER before FEC
+    label10: ''
+    label2: BER after FEC
+    label3: PER through latest detected frame
+    label4: ''
+    label5: ''
+    label6: ''
+    label7: ''
+    label8: ''
+    label9: ''
+    max: '1'
+    min: '0'
+    name: Measured BER / PER
+    nconnections: '3'
+    type: float
+    unit1: ''
+    unit10: ''
+    unit2: ''
+    unit3: ''
+    unit4: ''
+    unit5: ''
+    unit6: ''
+    unit7: ''
+    unit8: ''
+    unit9: ''
+    update_time: '0.10'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [2000, 780]
+    rotation: 0
+    state: enabled
+- name: ber_history
+  id: qtgui_time_sink_x
+  parameters:
+    affinity: ''
+    alias: ''
+    alpha1: '1.0'
+    alpha10: '1.0'
+    alpha2: '1.0'
+    alpha3: '1.0'
+    alpha4: '1.0'
+    alpha5: '1.0'
+    alpha6: '1.0'
+    alpha7: '1.0'
+    alpha8: '1.0'
+    alpha9: '1.0'
+    autoscale: 'False'
+    axislabels: 'True'
+    color1: blue
+    color10: dark blue
+    color2: red
+    color3: green
+    color4: black
+    color5: cyan
+    color6: magenta
+    color7: yellow
+    color8: dark red
+    color9: dark green
+    comment: ''
+    ctrlpanel: 'False'
+    entags: 'True'
+    grid: 'False'
+    gui_hint: 4,0,1,2
+    label1: BER before FEC
+    label10: Signal 10
+    label2: BER after FEC
+    label3: Signal 3
+    label4: Signal 4
+    label5: Signal 5
+    label6: Signal 6
+    label7: Signal 7
+    label8: Signal 8
+    label9: Signal 9
+    legend: 'True'
+    marker1: '-1'
+    marker10: '-1'
+    marker2: '-1'
+    marker3: '-1'
+    marker4: '-1'
+    marker5: '-1'
+    marker6: '-1'
+    marker7: '-1'
+    marker8: '-1'
+    marker9: '-1'
+    name: BER history by acquired frame
+    nconnections: '2'
+    size: '32'
+    srate: '1'
+    stemplot: 'False'
+    style1: '1'
+    style10: '1'
+    style2: '1'
+    style3: '1'
+    style4: '1'
+    style5: '1'
+    style6: '1'
+    style7: '1'
+    style8: '1'
+    style9: '1'
+    tr_chan: '0'
+    tr_delay: '0'
+    tr_level: '0.0'
+    tr_mode: qtgui.TRIG_MODE_FREE
+    tr_slope: qtgui.TRIG_SLOPE_POS
+    tr_tag: '""'
+    type: float
+    update_time: '0.10'
+    width1: '1'
+    width10: '1'
+    width2: '1'
+    width3: '1'
+    width4: '1'
+    width5: '1'
+    width6: '1'
+    width7: '1'
+    width8: '1'
+    width9: '1'
+    ylabel: Amplitude
+    ymax: '0.3'
+    ymin: '0'
+    yunit: '""'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [2000, 1000]
+    rotation: 0
+    state: enabled
+- name: ber_note
+  id: note
+  parameters:
+    alias: ''
+    comment: "FEC ON/OFF \u043F\u0440\u0438 \u0440\u0430\u0432\u043D\u043E\u043C Eb/N0:\
+      \ scripts/prepare_demo.sh\nBER \u0434\u043E/\u043F\u043E\u0441\u043B\u0435 FEC\
+      \ \u0432 Qt-\u043E\u043A\u043D\u0435 \u043E\u0442\u043D\u043E\u0441\u0438\u0442\
+      \u0441\u044F \u043A \u043E\u0434\u043D\u043E\u043C\u0443 \u043A\u043E\u0434\u0438\
+      \u0440\u043E\u0432\u0430\u043D\u043D\u043E\u043C\u0443 \u0442\u0440\u0430\u043A\
+      \u0442\u0443."
+    note: 5. BER
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [16, 1120]
+    rotation: 0
+    state: enabled
+- name: block_code
+  id: dl_4b5b
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    config_path: config_path
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [288, 180.0]
+    rotation: 0
+    state: enabled
+- name: bpsk_rrc
+  id: dl_modulate
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    config_path: config_path
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    pad_samples: '0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1336, 176.0]
+    rotation: 0
+    state: enabled
+- name: channel
+  id: channels_channel_model
+  parameters:
+    affinity: ''
+    alias: ''
+    block_tags: 'False'
+    comment: ''
+    epsilon: '1.0'
+    freq_offset: cfo
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    noise_voltage: noise_voltage
+    seed: '20261030'
+    taps: '[1+0j]'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1740, 360]
+    rotation: 0
+    state: enabled
+- name: channel_note
+  id: note
+  parameters:
+    alias: ''
+    comment: "\u041A\u0410\u041D\u0410\u041B: AWGN + CFO; \u043F\u043E\u043B\u0437\
+      \u0443\u043D\u043E\u043A \u0448\u0443\u043C\u0430 0.10 \u2192 0.65 \u2192 0.10.\n\
+      Throttle \u0437\u0430\u0434\u0430\u0451\u0442 \u0442\u043E\u043B\u044C\u043A\
+      \u043E \u0442\u0435\u043C\u043F \u043F\u043E\u043A\u0430\u0437\u0430: 24 \u0442\
+      \u044B\u0441. \u0441\u044D\u043C\u043F\u043B\u043E\u0432/\u0441; PHY: 2 \u041C\
+      \u0441\u044D\u043C\u043F\u043B\u0430/\u0441. SDR \u043D\u0435 \u0438\u0441\u043F\
+      \u043E\u043B\u044C\u0437\u0443\u0435\u0442\u0441\u044F."
+    note: 2. CHANNEL
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [16, 320]
+    rotation: 0
+    state: enabled
+- name: config_path
+  id: parameter
+  parameters:
+    alias: ''
+    comment: ''
+    hide: none
+    label: ''
+    short_id: ''
+    type: str
+    value: project_path('config/default.json')
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [820, 8]
+    rotation: 0
+    state: enabled
+- name: constellation
+  id: qtgui_const_sink_x
+  parameters:
+    affinity: ''
+    alias: ''
+    alpha1: '1.0'
+    alpha10: '1.0'
+    alpha2: '1.0'
+    alpha3: '1.0'
+    alpha4: '1.0'
+    alpha5: '1.0'
+    alpha6: '1.0'
+    alpha7: '1.0'
+    alpha8: '1.0'
+    alpha9: '1.0'
+    autoscale: 'False'
+    axislabels: 'True'
+    color1: '"blue"'
+    color10: '"dark blue"'
+    color2: '"red"'
+    color3: '"green"'
+    color4: '"black"'
+    color5: '"cyan"'
+    color6: '"magenta"'
+    color7: '"yellow"'
+    color8: '"dark red"'
+    color9: '"dark green"'
+    comment: ''
+    grid: 'True'
+    gui_hint: 2,0,1,1
+    label1: ''
+    label10: ''
+    label2: ''
+    label3: ''
+    label4: ''
+    label5: ''
+    label6: ''
+    label7: ''
+    label8: ''
+    label9: ''
+    legend: 'True'
+    marker1: '0'
+    marker10: '0'
+    marker2: '0'
+    marker3: '0'
+    marker4: '0'
+    marker5: '0'
+    marker6: '0'
+    marker7: '0'
+    marker8: '0'
+    marker9: '0'
+    name: Synchronized BPSK (detected frames)
+    nconnections: '1'
+    size: '512'
+    style1: '0'
+    style10: '0'
+    style2: '0'
+    style3: '0'
+    style4: '0'
+    style5: '0'
+    style6: '0'
+    style7: '0'
+    style8: '0'
+    style9: '0'
+    tr_chan: '0'
+    tr_level: '0.0'
+    tr_mode: qtgui.TRIG_MODE_FREE
+    tr_slope: qtgui.TRIG_SLOPE_POS
+    tr_tag: '""'
+    type: complex
+    update_time: '0.10'
+    width1: '1'
+    width10: '1'
+    width2: '1'
+    width3: '1'
+    width4: '1'
+    width5: '1'
+    width6: '1'
+    width7: '1'
+    width8: '1'
+    width9: '1'
+    xmax: '3'
+    xmin: '-3'
+    ymax: '3'
+    ymin: '-3'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1280, 780]
+    rotation: 0
+    state: enabled
+- name: deframer
+  id: dl_deframe
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    config_path: config_path
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1420, 560]
+    rotation: 180
+    state: enabled
+- name: demo_throttle
+  id: blocks_throttle2
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    ignoretag: 'True'
+    limit: time
+    maximum: '0.05'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    samples_per_second: '24000'
+    type: complex
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1740, 180]
+    rotation: 0
+    state: enabled
+- name: fec
+  id: dl_conv
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    config_path: config_path
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [792, 180.0]
+    rotation: 0
+    state: enabled
+- name: framer
+  id: dl_frame
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    config_path: config_path
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1072, 180.0]
+    rotation: 0
+    state: enabled
+- name: input_file
+  id: parameter
+  parameters:
+    alias: ''
+    comment: ''
+    hide: none
+    label: ''
+    short_id: ''
+    type: str
+    value: project_path('examples/cat.jpg')
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [592, 4.0]
+    rotation: 0
+    state: enabled
+- name: inverse_block_code
+  id: dl_5b4b
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    config_path: config_path
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [580, 560]
+    rotation: 180
+    state: enabled
+- name: inverse_pn
+  id: dl_descramble
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    config_path: config_path
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [860, 560]
+    rotation: 180
+    state: enabled
+- name: metrics
+  id: dl_metrics
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    config_path: config_path
+    filename: input_file
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1660, 780]
+    rotation: 0
+    state: enabled
+- name: output_file
+  id: parameter
+  parameters:
+    alias: ''
+    comment: ''
+    hide: none
+    label: ''
+    short_id: ''
+    type: str
+    value: project_path('results/cat_received.jpg')
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1060, 8]
+    rotation: 0
+    state: enabled
+- name: packets
+  id: dl_packet_source
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    config_path: config_path
+    filename: input_file
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    repeat: 'True'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [16, 180]
+    rotation: 0
+    state: enabled
+- name: pn
+  id: dl_scramble
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    config_path: config_path
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [528, 180.0]
+    rotation: 0
+    state: enabled
+- name: project_paths
+  id: import
+  parameters:
+    alias: ''
+    comment: ''
+    imports: from digital_link.paths import project_path
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [240, 92]
+    rotation: 0
+    state: enabled
+- name: receiver_sync
+  id: dl_synchronize
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    config_path: config_path
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1740, 560]
+    rotation: 0
+    state: enabled
+- name: recovered_file
+  id: dl_packet_sink
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    config_path: config_path
+    filename: output_file
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [300, 560]
+    rotation: 180
+    state: enabled
+- name: rx_note
+  id: note
+  parameters:
+    alias: ''
+    comment: "\u041F\u0420\u0418\u0401\u041C\u041D\u0418\u041A: \u0441\u0438\u043D\
+      \u0445\u0440\u043E\u043D\u0438\u0437\u0430\u0446\u0438\u044F \u2192 \u0412\u0438\
+      \u0442\u0435\u0440\u0431\u0438 \u2192 PN \u2192 5B/4B \u2192 CRC \u2192 \u0444\
+      \u0430\u0439\u043B"
+    note: "3. RX \u2190"
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [16, 464]
+    rotation: 0
+    state: enabled
+- name: rx_time
+  id: qtgui_time_sink_x
+  parameters:
+    affinity: ''
+    alias: ''
+    alpha1: '1.0'
+    alpha10: '1.0'
+    alpha2: '1.0'
+    alpha3: '1.0'
+    alpha4: '1.0'
+    alpha5: '1.0'
+    alpha6: '1.0'
+    alpha7: '1.0'
+    alpha8: '1.0'
+    alpha9: '1.0'
+    autoscale: 'False'
+    axislabels: 'True'
+    color1: blue
+    color10: dark blue
+    color2: red
+    color3: green
+    color4: black
+    color5: cyan
+    color6: magenta
+    color7: yellow
+    color8: dark red
+    color9: dark green
+    comment: ''
+    ctrlpanel: 'False'
+    entags: 'True'
+    grid: 'False'
+    gui_hint: 2,1,1,1
+    label1: Signal 1
+    label10: Signal 10
+    label2: Signal 2
+    label3: Signal 3
+    label4: Signal 4
+    label5: Signal 5
+    label6: Signal 6
+    label7: Signal 7
+    label8: Signal 8
+    label9: Signal 9
+    legend: 'True'
+    marker1: '-1'
+    marker10: '-1'
+    marker2: '-1'
+    marker3: '-1'
+    marker4: '-1'
+    marker5: '-1'
+    marker6: '-1'
+    marker7: '-1'
+    marker8: '-1'
+    marker9: '-1'
+    name: RX IQ (4 sps)
+    nconnections: '1'
+    size: '1024'
+    srate: samp_rate
+    stemplot: 'False'
+    style1: '1'
+    style10: '1'
+    style2: '1'
+    style3: '1'
+    style4: '1'
+    style5: '1'
+    style6: '1'
+    style7: '1'
+    style8: '1'
+    style9: '1'
+    tr_chan: '0'
+    tr_delay: '0'
+    tr_level: '0.0'
+    tr_mode: qtgui.TRIG_MODE_FREE
+    tr_slope: qtgui.TRIG_SLOPE_POS
+    tr_tag: '""'
+    type: complex
+    update_time: '0.10'
+    width1: '1'
+    width10: '1'
+    width2: '1'
+    width3: '1'
+    width4: '1'
+    width5: '1'
+    width6: '1'
+    width7: '1'
+    width8: '1'
+    width9: '1'
+    ylabel: Amplitude
+    ymax: '1'
+    ymin: '-1'
+    yunit: '""'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [2120, 360]
+    rotation: 0
+    state: enabled
+- name: spectrum
+  id: qtgui_freq_sink_x
+  parameters:
+    affinity: ''
+    alias: ''
+    alpha1: '1.0'
+    alpha10: '1.0'
+    alpha2: '1.0'
+    alpha3: '1.0'
+    alpha4: '1.0'
+    alpha5: '1.0'
+    alpha6: '1.0'
+    alpha7: '1.0'
+    alpha8: '1.0'
+    alpha9: '1.0'
+    autoscale: 'False'
+    average: '1.0'
+    axislabels: 'True'
+    bw: samp_rate
+    color1: '"blue"'
+    color10: '"dark blue"'
+    color2: '"red"'
+    color3: '"green"'
+    color4: '"black"'
+    color5: '"cyan"'
+    color6: '"magenta"'
+    color7: '"yellow"'
+    color8: '"dark red"'
+    color9: '"dark green"'
+    comment: ''
+    ctrlpanel: 'False'
+    fc: '0'
+    fftsize: '1024'
+    freqhalf: 'True'
+    grid: 'False'
+    gui_hint: 5,0,1,2
+    label: Relative Gain
+    label1: ''
+    label10: ''''''
+    label2: ''''''
+    label3: ''''''
+    label4: ''''''
+    label5: ''''''
+    label6: ''''''
+    label7: ''''''
+    label8: ''''''
+    label9: ''''''
+    legend: 'True'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    name: RX baseband
+    nconnections: '1'
+    norm_window: 'False'
+    showports: 'False'
+    tr_chan: '0'
+    tr_level: '0.0'
+    tr_mode: qtgui.TRIG_MODE_FREE
+    tr_tag: '""'
+    type: complex
+    units: dB
+    update_time: '0.10'
+    width1: '1'
+    width10: '1'
+    width2: '1'
+    width3: '1'
+    width4: '1'
+    width5: '1'
+    width6: '1'
+    width7: '1'
+    width8: '1'
+    width9: '1'
+    wintype: window.WIN_BLACKMAN_hARRIS
+    ymax: '10'
+    ymin: '-140'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [2120, 560]
+    rotation: 0
+    state: enabled
+- name: symbol_stream
+  id: blocks_vector_to_stream
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    num_items: frame_symbols
+    type: complex
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1000, 780]
+    rotation: 0
+    state: enabled
+- name: text_monitor
+  id: dl_text_monitor
+  parameters:
+    alias: ''
+    comment: ''
+    filename: input_file
+    gui_hint: 1,0,1,2
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [16, 780]
+    rotation: 0
+    state: enabled
+- name: tx_note
+  id: note
+  parameters:
+    alias: ''
+    comment: "\u041F\u0415\u0420\u0415\u0414\u0410\u0422\u0427\u0418\u041A: \u0444\
+      \u0430\u0439\u043B + CRC \u2192 4B/5B \u2192 PN \u2192 FEC \u2192 BPSK/RRC"
+    note: "1. TX \u2192"
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [16, 108]
+    rotation: 0
+    state: enabled
+- name: view_note
+  id: note
+  parameters:
+    alias: ''
+    comment: "\u041D\u0410\u0411\u041B\u042E\u0414\u0415\u041D\u0418\u0415: \u0442\
+      \u0435\u043A\u0441\u0442 \u2014 \u043F\u043E\u0441\u043B\u0435\u0434\u043D\u0438\
+      \u0439 \u043F\u043E\u043B\u043D\u044B\u0439 \u0444\u0430\u0439\u043B \u0441\
+      \ CRC; \u0441\u043E\u0437\u0432\u0435\u0437\u0434\u0438\u0435 \u2014 \u043E\u0431\
+      \u043D\u0430\u0440\u0443\u0436\u0435\u043D\u043D\u044B\u0435 \u043A\u0430\u0434\
+      \u0440\u044B."
+    note: 4. OBSERVE
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [16, 696]
+    rotation: 0
+    state: enabled
+- name: viterbi
+  id: dl_viterbi
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    config_path: config_path
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1140, 560]
+    rotation: 180
+    state: enabled
+
+connections:
+- [block_code, '0', pn, '0']
+- [bpsk_rrc, '0', demo_throttle, '0']
+- [channel, '0', receiver_sync, '0']
+- [channel, '0', rx_time, '0']
+- [channel, '0', spectrum, '0']
+- [deframer, '0', viterbi, '0']
+- [demo_throttle, '0', channel, '0']
+- [fec, '0', framer, '0']
+- [framer, '0', bpsk_rrc, '0']
+- [inverse_block_code, '0', recovered_file, '0']
+- [inverse_pn, '0', inverse_block_code, '0']
+- [metrics, '0', ber_display, '0']
+- [metrics, '0', ber_history, '0']
+- [metrics, '1', ber_display, '1']
+- [metrics, '1', ber_history, '1']
+- [metrics, '2', ber_display, '2']
+- [packets, '0', block_code, '0']
+- [pn, '0', fec, '0']
+- [receiver_sync, '0', deframer, '0']
+- [receiver_sync, '0', metrics, '0']
+- [receiver_sync, '1', symbol_stream, '0']
+- [receiver_sync, '2', metrics, '1']
+- [symbol_stream, '0', constellation, '0']
+- [viterbi, '0', inverse_pn, '0']
+
+metadata:
+  file_format: 1
+  grc_version: 3.10.12.0

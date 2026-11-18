@@ -1,0 +1,11 @@
+iio_info version: 1.0.0 (git tag:v1.0.0)
+Libiio version: 1.0.0 (git tag: v1.0.0) backends: ip usb xml
+ERROR: DNS SD: CFNetServiceBrowserSearchForServices failed (domain = 10, error = -72000)
+No IIO context found.
+{
+  "rf_tx": "OFF",
+  "contexts": [],
+  "diagnostics": [
+    "ip discovery unavailable: exit=-6, ERROR: DNS SD: CFNetServiceBrowserSearchForServices failed (domain = 10, error = -72000)"
+  ]
+}

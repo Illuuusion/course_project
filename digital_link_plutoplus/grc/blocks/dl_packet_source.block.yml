@@ -1,0 +1,27 @@
+id: dl_packet_source
+label: Packetize / CRC-32 / pad
+category: '[Digital Link Pluto+]'
+flags:
+- python
+parameters:
+- id: config_path
+  label: Config JSON
+  dtype: file_open
+  default: config/default.json
+- id: filename
+  label: Input file
+  dtype: file_open
+  default: examples/message.txt
+- id: repeat
+  label: Repeat transfer
+  dtype: bool
+  default: 'False'
+inputs: []
+outputs:
+- domain: stream
+  dtype: byte
+  vlen: 82
+templates:
+  imports: from digital_link import gr_blocks as dl
+  make: dl.PacketSource(filename=${filename},config_path=${config_path},repeat=${repeat})
+file_format: 1

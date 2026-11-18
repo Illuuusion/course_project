@@ -1,0 +1,432 @@
+{
+  "ber": {
+    "config": {
+      "payload_bytes": 64,
+      "sps": 4,
+      "rolloff": 0.35,
+      "span": 12,
+      "guard_symbols": 16,
+      "sample_rate": 2000000,
+      "iio_buffer_size": 32768,
+      "seed": 20261030,
+      "lfsr_seed": 127,
+      "sync_hex": "1acffc1de53003e2",
+      "max_cfo": 0.0015,
+      "acquisition_threshold": 0.52,
+      "sync_errors": 5,
+      "fec": true
+    },
+    "frames_per_point": 120,
+    "rows": [
+      {
+        "ebn0_db": -2,
+        "fec": false,
+        "effective_rate": 1.0,
+        "sigma": 0.8901946956877224,
+        "frames": 120,
+        "pre_errors": 12798,
+        "pre_bits": 98400,
+        "pre_ber": 0.1300609756097561,
+        "post_errors": 12798,
+        "post_bits": 98400,
+        "post_ber": 0.1300609756097561
+      },
+      {
+        "ebn0_db": -2,
+        "fec": true,
+        "effective_rate": 0.49878345498783455,
+        "sigma": 1.2604597516832727,
+        "frames": 120,
+        "pre_errors": 42419,
+        "pre_bits": 197280,
+        "pre_ber": 0.2150192619626926,
+        "post_errors": 31602,
+        "post_bits": 98400,
+        "post_ber": 0.32115853658536586
+      },
+      {
+        "ebn0_db": 0,
+        "fec": false,
+        "effective_rate": 1.0,
+        "sigma": 0.7071067811865476,
+        "frames": 120,
+        "pre_errors": 7798,
+        "pre_bits": 98400,
+        "pre_ber": 0.0792479674796748,
+        "post_errors": 7798,
+        "post_bits": 98400,
+        "post_ber": 0.0792479674796748
+      },
+      {
+        "ebn0_db": 0,
+        "fec": true,
+        "effective_rate": 0.49878345498783455,
+        "sigma": 1.0012187694955803,
+        "frames": 120,
+        "pre_errors": 31107,
+        "pre_bits": 197280,
+        "pre_ber": 0.1576794403892944,
+        "post_errors": 19226,
+        "post_bits": 98400,
+        "post_ber": 0.1953861788617886
+      },
+      {
+        "ebn0_db": 2,
+        "fec": false,
+        "effective_rate": 1.0,
+        "sigma": 0.5616748812614791,
+        "frames": 120,
+        "pre_errors": 3689,
+        "pre_bits": 98400,
+        "pre_ber": 0.037489837398373985,
+        "post_errors": 3689,
+        "post_bits": 98400,
+        "post_ber": 0.037489837398373985
+      },
+      {
+        "ebn0_db": 2,
+        "fec": true,
+        "effective_rate": 0.49878345498783455,
+        "sigma": 0.7952963377462415,
+        "frames": 120,
+        "pre_errors": 20463,
+        "pre_bits": 197280,
+        "pre_ber": 0.1037256690997567,
+        "post_errors": 6873,
+        "post_bits": 98400,
+        "post_ber": 0.06984756097560976
+      },
+      {
+        "ebn0_db": 4,
+        "fec": false,
+        "effective_rate": 1.0,
+        "sigma": 0.4461542169214011,
+        "frames": 120,
+        "pre_errors": 1213,
+        "pre_bits": 98400,
+        "pre_ber": 0.012327235772357724,
+        "post_errors": 1213,
+        "post_bits": 98400,
+        "post_ber": 0.012327235772357724
+      },
+      {
+        "ebn0_db": 4,
+        "fec": true,
+        "effective_rate": 0.49878345498783455,
+        "sigma": 0.631726336044658,
+        "frames": 120,
+        "pre_errors": 10951,
+        "pre_bits": 197280,
+        "pre_ber": 0.05550993511759935,
+        "post_errors": 1053,
+        "post_bits": 98400,
+        "post_ber": 0.010701219512195123
+      },
+      {
+        "ebn0_db": 6,
+        "fec": false,
+        "effective_rate": 1.0,
+        "sigma": 0.3543928915419707,
+        "frames": 120,
+        "pre_errors": 286,
+        "pre_bits": 98400,
+        "pre_ber": 0.0029065040650406502,
+        "post_errors": 286,
+        "post_bits": 98400,
+        "post_ber": 0.0029065040650406502
+      },
+      {
+        "ebn0_db": 6,
+        "fec": true,
+        "effective_rate": 0.49878345498783455,
+        "sigma": 0.5017980653391915,
+        "frames": 120,
+        "pre_errors": 4545,
+        "pre_bits": 197280,
+        "pre_ber": 0.02303832116788321,
+        "post_errors": 90,
+        "post_bits": 98400,
+        "post_ber": 0.0009146341463414635
+      },
+      {
+        "ebn0_db": 8,
+        "fec": false,
+        "effective_rate": 1.0,
+        "sigma": 0.2815042799373673,
+        "frames": 120,
+        "pre_errors": 19,
+        "pre_bits": 98400,
+        "pre_ber": 0.00019308943089430894,
+        "post_errors": 19,
+        "post_bits": 98400,
+        "post_ber": 0.00019308943089430894
+      },
+      {
+        "ebn0_db": 8,
+        "fec": true,
+        "effective_rate": 0.49878345498783455,
+        "sigma": 0.3985923714289396,
+        "frames": 120,
+        "pre_errors": 1212,
+        "pre_bits": 197280,
+        "pre_ber": 0.006143552311435523,
+        "post_errors": 0,
+        "post_bits": 98400,
+        "post_ber": 0.0
+      }
+    ],
+    "conditions": "Es=1, complex AWGN; sigma²=1/(2 R Eb/N0); R=N/[2(N+2)] with FEC, R=1 without; information bit is after 4B/5B, before FEC; no preamble or packet loss; ideal synchronization. Both arms use equal counts of IID equiprobable information bits, not paired noise samples. Zero-error points use an illustrative 0.5/N plotting floor, not an estimate or confidence bound."
+  },
+  "gnu_radio": {
+    "status": "PASS",
+    "gnuradio": "3.10.12.0",
+    "python": "3.11.18 (main, Oct 26 2026, 11:32:31) [Clang 21.1.8 ]",
+    "source_text": "Цифровой радиоканал Pluto+: 4B/5B, скремблер, K=3 (7,5), BPSK.\n",
+    "recovered_text": "Цифровой радиоканал Pluto+: 4B/5B, скремблер, K=3 (7,5), BPSK.\n",
+    "source_sha256": "b2c743adb900a56ef23c86697f678e317cbadbcdfc35fb46d73198b3fd199368",
+    "recovered_sha256": "b2c743adb900a56ef23c86697f678e317cbadbcdfc35fb46d73198b3fd199368",
+    "phases": [
+      {
+        "noise_voltage": 0.1,
+        "acquired": 13,
+        "valid_packets": 13,
+        "metrics": [
+          {
+            "tx_index": 0,
+            "sample": 61.01150131225586,
+            "ber_pre": 0.0,
+            "ber_post": 0.0,
+            "per": 0.0
+          },
+          {
+            "tx_index": 1,
+            "sample": 7578.00146484375,
+            "ber_pre": 0.0,
+            "ber_post": 0.0,
+            "per": 0.0
+          },
+          {
+            "tx_index": 2,
+            "sample": 15095.01953125,
+            "ber_pre": 0.0,
+            "ber_post": 0.0,
+            "per": 0.0
+          },
+          {
+            "tx_index": 3,
+            "sample": 22612.0,
+            "ber_pre": 0.0,
+            "ber_post": 0.0,
+            "per": 0.0
+          },
+          {
+            "tx_index": 4,
+            "sample": 30129.01953125,
+            "ber_pre": 0.0,
+            "ber_post": 0.0,
+            "per": 0.0
+          },
+          {
+            "tx_index": 5,
+            "sample": 37646.03125,
+            "ber_pre": 0.0,
+            "ber_post": 0.0,
+            "per": 0.0
+          },
+          {
+            "tx_index": 6,
+            "sample": 45162.96875,
+            "ber_pre": 0.0,
+            "ber_post": 0.0,
+            "per": 0.0
+          },
+          {
+            "tx_index": 7,
+            "sample": 52679.9765625,
+            "ber_pre": 0.0,
+            "ber_post": 0.0,
+            "per": 0.0
+          },
+          {
+            "tx_index": 8,
+            "sample": 60197.01171875,
+            "ber_pre": 0.0,
+            "ber_post": 0.0,
+            "per": 0.0
+          },
+          {
+            "tx_index": 9,
+            "sample": 67714.0078125,
+            "ber_pre": 0.0,
+            "ber_post": 0.0,
+            "per": 0.0
+          },
+          {
+            "tx_index": 10,
+            "sample": 75231.015625,
+            "ber_pre": 0.0,
+            "ber_post": 0.0,
+            "per": 0.0
+          },
+          {
+            "tx_index": 11,
+            "sample": 82748.0078125,
+            "ber_pre": 0.0,
+            "ber_post": 0.0,
+            "per": 0.0
+          },
+          {
+            "tx_index": 12,
+            "sample": 90265.0078125,
+            "ber_pre": 0.0,
+            "ber_post": 0.0,
+            "per": 0.0
+          }
+        ]
+      },
+      {
+        "noise_voltage": 0.65,
+        "acquired": 30,
+        "valid_packets": 29,
+        "metrics": [
+          {
+            "tx_index": 13,
+            "sample": 97781.9765625,
+            "ber_pre": 0.0,
+            "ber_post": 0.0,
+            "per": 0.0
+          },
+          {
+            "tx_index": 14,
+            "sample": 105298.984375,
+            "ber_pre": 0.0030413625304136255,
+            "ber_post": 0.0,
+            "per": 0.0
+          },
+          {
+            "tx_index": 15,
+            "sample": 112816.109375,
+            "ber_pre": 0.016423357664233577,
+            "ber_post": 0.0,
+            "per": 0.0
+          },
+          {
+            "tx_index": 16,
+            "sample": 120332.9296875,
+            "ber_pre": 0.0170316301703163,
+            "ber_post": 0.0,
+            "per": 0.0
+          },
+          {
+            "tx_index": 17,
+            "sample": 127849.8984375,
+            "ber_pre": 0.009124087591240875,
+            "ber_post": 0.0,
+            "per": 0.0
+          },
+          {
+            "tx_index": 18,
+            "sample": 135366.828125,
+            "ber_pre": 0.0170316301703163,
+            "ber_post": 0.0,
+            "per": 0.0
+          },
+          {
+            "tx_index": 19,
+            "sample": 142883.921875,
+            "ber_pre": 0.012773722627737226,
+            "ber_post": 0.0,
+            "per": 0.0
+          },
+          {
+            "tx_index": 20,
+            "sample": 150400.921875,
+            "ber_pre": 0.007907542579075427,
+            "ber_post": 0.0,
+            "per": 0.0
+          },
+          {
+            "tx_index": 21,
+            "sample": 157918.09375,
+            "ber_pre": 0.016423357664233577,
+            "ber_post": 0.0,
+            "per": 0.0
+          },
+          {
+            "tx_index": 22,
+            "sample": 165435.078125,
+            "ber_pre": 0.014598540145985401,
+            "ber_post": 0.0,
+            "per": 0.0
+          },
+          {
+            "tx_index": 23,
+            "sample": 172952.09375,
+            "ber_pre": 0.022506082725060828,
+            "ber_post": 0.0,
+            "per": 0.0
+          },
+          {
+            "tx_index": 24,
+            "sample": 180468.90625,
+            "ber_pre": 0.01824817518248175,
+            "ber_post": 0.0,
+            "per": 0.0
+          },
+          {
+            "tx_index": 25,
+            "sample": 187985.921875,
+            "ber_pre": 0.016423357664233577,
+            "ber_post": 0.0,
+            "per": 0.0
+          },
+          {
+            "tx_index": 26,
+            "sample": 195502.953125,
+            "ber_pre": 0.018856447688564478,
+            "ber_post": 0.0,
+            "per": 0.0
+          },
+          {
+            "tx_index": 27,
+            "sample": 203019.8125,
+            "ber_pre": 0.011557177615571776,
+            "ber_post": 0.0,
+            "per": 0.0
+          },
+          {
+            "tx_index": 28,
+            "sample": 210536.9375,
+            "ber_pre": 0.01824817518248175,
+            "ber_post": 0.0024390243902439024,
+            "per": 0.03448275862068961
+          },
+          {
+            "tx_index": 29,
+            "sample": 218053.9375,
+            "ber_pre": 0.012773722627737226,
+            "ber_post": 0.0,
+            "per": 0.033333333333333326
+          }
+        ]
+      },
+      {
+        "noise_voltage": 0.1,
+        "valid_packets": 33,
+        "recovery_after_noise": true
+      }
+    ],
+    "cfo_cycles_per_sample": 0.0007,
+    "wall_clock_throttle_sps": 24000,
+    "physical_sample_rate": 2000000,
+    "constellation": "Actual QT GUI Constellation Sink, synchronized symbols from detected frames only. Same fixed axes [-3,3] for both screenshots; the widget may retain its last points when acquisition fails. Text is the last complete CRC-checked file.",
+    "schema": "01_flowgraph.png exported with installed Companion GTK renderer; no RF graph executed."
+  },
+  "images": {
+    "01_flowgraph.png": "adb7aebae6fb91382e7b77a54235e46bf01b9fcc82e3b085a371163dcf74f2a2",
+    "02_text_transfer.png": "6aea71e8760aa04ee180fa0af4a887f5a98f329349943a53529b7fc43baedf6b",
+    "03_constellation_low.png": "8e43f86f20eff762326db8de606df5dc37105f833a1f2e24a4cb0193cf4af49b",
+    "04_constellation_high.png": "6facc067b33feb68b5d3260a0e218477b1187692e00a245b4448fbac740524bc",
+    "05_ber.png": "ba1169e9d287a8c5f679f7afb3fd48b3f43446756e604a04e6c8aa5c3af68cde"
+  }
+}

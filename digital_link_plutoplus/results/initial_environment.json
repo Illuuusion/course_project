@@ -1,0 +1,22 @@
+{
+  "python": "3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "executable": "/Users/vanyaprotopopov/PycharmProjects/course_project/.venv/bin/python",
+  "machine": "arm64",
+  "modules": {
+    "gnuradio": "None",
+    "gnuradio.iio": null,
+    "numpy": "None",
+    "scipy": "None",
+    "pytest": "None",
+    "matplotlib": "None",
+    "yaml": "None",
+    "iio": "None"
+  },
+  "commands": {
+    "brew": "/opt/homebrew/bin/brew",
+    "conda": null,
+    "gnuradio-companion": null,
+    "grcc": null,
+    "iio_info": null
+  }
+}

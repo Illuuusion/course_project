@@ -1,0 +1,336 @@
+options:
+  parameters:
+    id: arq_pluto_rx
+    title: Stop-and-wait ARQ / rx
+    output_language: python
+    generate_options: qt_gui
+    run: 'True'
+    run_options: run
+    catch_exceptions: 'True'
+    description: DATA and ACK over BPSK; timeout retransmission
+    author: Course project
+  states:
+    coordinate:
+    - 8
+    - 8
+blocks:
+- name: project_paths
+  id: import
+  parameters:
+    imports: from digital_link.paths import project_path
+  states:
+    coordinate:
+    - 16
+    - 8
+    rotation: 0
+    state: enabled
+- name: input_file
+  id: parameter
+  parameters:
+    value: project_path('examples/message.txt')
+    type: str
+  states:
+    coordinate:
+    - 240
+    - 8
+    rotation: 0
+    state: enabled
+- name: output_file
+  id: parameter
+  parameters:
+    value: project_path('results/arq_received.bin')
+    type: str
+  states:
+    coordinate:
+    - 490
+    - 8
+    rotation: 0
+    state: enabled
+- name: config_path
+  id: parameter
+  parameters:
+    value: project_path('config/default.json')
+    type: str
+  states:
+    coordinate:
+    - 740
+    - 8
+    rotation: 0
+    state: enabled
+- name: ack_timeout
+  id: parameter
+  parameters:
+    value: '2.0'
+    type: eng_float
+  states:
+    coordinate:
+    - 990
+    - 8
+    rotation: 0
+    state: enabled
+- name: max_attempts
+  id: parameter
+  parameters:
+    value: '5'
+    type: int
+  states:
+    coordinate:
+    - 1240
+    - 8
+    rotation: 0
+    state: enabled
+- name: data_frequency
+  id: parameter
+  parameters:
+    value: '915000000'
+    type: int
+  states:
+    coordinate:
+    - 240
+    - 105
+    rotation: 0
+    state: enabled
+- name: ack_frequency
+  id: parameter
+  parameters:
+    value: '916000000'
+    type: int
+  states:
+    coordinate:
+    - 490
+    - 105
+    rotation: 0
+    state: enabled
+- name: rx_bandwidth
+  id: parameter
+  parameters:
+    value: '1000000'
+    type: int
+  states:
+    coordinate:
+    - 740
+    - 105
+    rotation: 0
+    state: enabled
+- name: uri
+  id: parameter
+  parameters:
+    value: ''''''
+    type: str
+  states:
+    coordinate:
+    - 990
+    - 105
+    rotation: 0
+    state: enabled
+- name: ack_transmitter
+  id: dl_arq_ack_tx
+  parameters:
+    config_path: config_path
+    pad_samples: '32768'
+    drop_first_seq: '-1'
+  states:
+    coordinate:
+    - 16
+    - 800
+    rotation: 0
+    state: enabled
+- name: rf_scale
+  id: blocks_multiply_const_vxx
+  parameters:
+    type: complex
+    const: '0.5'
+  states:
+    coordinate:
+    - 300
+    - 240
+    rotation: 0
+    state: enabled
+- name: pluto_iio_sink
+  id: dl_arq_pluto_sink
+  parameters:
+    config_path: config_path
+    uri: uri
+    sample_rate: '2000000'
+    frequency: ack_frequency
+  states:
+    coordinate:
+    - 580
+    - 240
+    rotation: 0
+    state: enabled
+- name: pluto_iio_source
+  id: dl_arq_pluto_source
+  parameters:
+    config_path: config_path
+    uri: uri
+    sample_rate: '2000000'
+    frequency: data_frequency
+    bandwidth: rx_bandwidth
+  states:
+    coordinate:
+    - 16
+    - 500
+    rotation: 0
+    state: enabled
+- name: data_sync
+  id: dl_synchronize
+  parameters:
+    config_path: config_path
+  states:
+    coordinate:
+    - 300
+    - 620
+    rotation: 0
+    state: enabled
+- name: data_deframe
+  id: dl_deframe
+  parameters:
+    config_path: config_path
+  states:
+    coordinate:
+    - 580
+    - 620
+    rotation: 0
+    state: enabled
+- name: data_viterbi
+  id: dl_viterbi
+  parameters:
+    config_path: config_path
+  states:
+    coordinate:
+    - 830
+    - 620
+    rotation: 0
+    state: enabled
+- name: data_pn
+  id: dl_descramble
+  parameters:
+    config_path: config_path
+  states:
+    coordinate:
+    - 1080
+    - 620
+    rotation: 0
+    state: enabled
+- name: data_4b
+  id: dl_5b4b
+  parameters:
+    config_path: config_path
+  states:
+    coordinate:
+    - 1330
+    - 620
+    rotation: 0
+    state: enabled
+- name: recovered_file
+  id: dl_arq_receiver
+  parameters:
+    config_path: config_path
+    filename: output_file
+    ack_only: 'False'
+  states:
+    coordinate:
+    - 1580
+    - 620
+    rotation: 0
+    state: enabled
+- name: data_discard_1
+  id: blocks_null_sink
+  parameters:
+    type: complex
+    vlen: '1836'
+  states:
+    coordinate:
+    - 300
+    - 810
+    rotation: 0
+    state: enabled
+- name: data_discard_2
+  id: blocks_null_sink
+  parameters:
+    type: float
+    vlen: '1'
+  states:
+    coordinate:
+    - 300
+    - 880
+    rotation: 0
+    state: enabled
+- name: arq_monitor
+  id: dl_arq_monitor
+  parameters:
+    sender: ''''''
+    receiver: '''recovered_file'''
+    gui_hint: 0,0,1,1
+  states:
+    coordinate:
+    - 16
+    - 1200
+    rotation: 0
+    state: enabled
+- name: protocol_note
+  id: note
+  parameters:
+    note: ARQ / DATA → ACK → next DATA
+    comment: 'Один пакет в полёте; CRC → ACK; тайм-аут → повтор; лимит попыток → ошибка.
+
+      DATA и ACK используют одинаковые 4B/5B → PN → FEC → BPSK/RRC.
+
+      Симуляция: первая передача DATA seq=1 и ACK seq=0 потеряны специально.
+
+      Pluto: оба узла передают; DATA 915 MHz, ACK 916 MHz; RF TX OFF без разрешения.'
+  states:
+    coordinate:
+    - 16
+    - 1350
+    rotation: 0
+    state: enabled
+connections:
+- - ack_transmitter
+  - '0'
+  - rf_scale
+  - '0'
+- - rf_scale
+  - '0'
+  - pluto_iio_sink
+  - '0'
+- - pluto_iio_source
+  - '0'
+  - data_sync
+  - '0'
+- - data_sync
+  - '0'
+  - data_deframe
+  - '0'
+- - data_deframe
+  - '0'
+  - data_viterbi
+  - '0'
+- - data_viterbi
+  - '0'
+  - data_pn
+  - '0'
+- - data_pn
+  - '0'
+  - data_4b
+  - '0'
+- - data_4b
+  - '0'
+  - recovered_file
+  - '0'
+- - data_sync
+  - '1'
+  - data_discard_1
+  - '0'
+- - data_sync
+  - '2'
+  - data_discard_2
+  - '0'
+- - recovered_file
+  - ack
+  - ack_transmitter
+  - ack
+metadata:
+  file_format: 1
+  grc_version: 3.10.12.0

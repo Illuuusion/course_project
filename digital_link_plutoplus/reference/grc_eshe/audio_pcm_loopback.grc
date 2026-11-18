@@ -1,0 +1,346 @@
+options:
+  parameters:
+    author: ''
+    catch_exceptions: 'True'
+    category: '[GRC Hier Blocks]'
+    cmake_opt: ''
+    comment: ''
+    copyright: ''
+    description: ''
+    gen_cmake: 'On'
+    gen_linking: dynamic
+    generate_options: qt_gui
+    hier_block_src_path: '.:'
+    id: audio_pcm_loopback
+    max_nouts: '0'
+    output_language: python
+    placement: (0,0)
+    qt_qss_theme: ''
+    realtime_scheduling: ''
+    run: 'True'
+    run_command: '{python} -u {filename}'
+    run_options: prompt
+    sizing_mode: fixed
+    thread_safe_setters: ''
+    title: Lossless Audio to Bytes and Back
+    window_size: (1200, 800)
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [8, 8.0]
+    rotation: 0
+    state: enabled
+
+blocks:
+- name: audio_rate
+  id: variable
+  parameters:
+    comment: ''
+    value: '44100'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [200, 8.0]
+    rotation: 0
+    state: enabled
+- name: audio_sink_0
+  id: audio_sink
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    device_name: ''
+    num_inputs: '1'
+    ok_to_block: 'True'
+    samp_rate: audio_rate
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1408, 376.0]
+    rotation: 0
+    state: enabled
+- name: audio_source_0
+  id: audio_source
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    device_name: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    num_outputs: '1'
+    ok_to_block: 'True'
+    samp_rate: '44100'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [160, 200.0]
+    rotation: 0
+    state: disabled
+- name: blocks_repack_bits_bb_0
+  id: blocks_repack_bits_bb
+  parameters:
+    affinity: ''
+    alias: ''
+    align_output: 'False'
+    comment: ''
+    endianness: gr.GR_LSB_FIRST
+    k: '1'
+    l: '8'
+    len_tag_key: '""'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [912, 408.0]
+    rotation: 0
+    state: enabled
+- name: blocks_repack_bits_bb_0_0
+  id: blocks_repack_bits_bb
+  parameters:
+    affinity: ''
+    alias: ''
+    align_output: 'False'
+    comment: ''
+    endianness: gr.GR_LSB_FIRST
+    k: '8'
+    l: '1'
+    len_tag_key: '""'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [368, 368.0]
+    rotation: 0
+    state: enabled
+- name: blocks_wavfile_source_0
+  id: blocks_wavfile_source
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    file: C:\Users\Kirill\Desktop\programms\files(py)\kursach_4_kurs\snd\sample-12s.wav
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    nchan: '1'
+    repeat: 'False'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [152, 120.0]
+    rotation: 0
+    state: enabled
+- name: digital_descrambler_bb_0
+  id: digital_descrambler_bb
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    len: '7'
+    mask: '0x8A'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    seed: '0x7F'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [776, 360.0]
+    rotation: 0
+    state: disabled
+- name: digital_scrambler_bb_0
+  id: digital_scrambler_bb
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    len: '7'
+    mask: '0x8A'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    seed: '0x7F'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [560, 360.0]
+    rotation: 0
+    state: disabled
+- name: epy_block_audio_to_bits
+  id: epy_block
+  parameters:
+    _source_code: "import numpy as np\nfrom gnuradio import gr\n\nclass blk(gr.interp_block):\n\
+      \    \"\"\"Converts float32 audio samples to 16-bit PCM bits (interp=16)\"\"\
+      \"\n    def __init__(self):\n        gr.interp_block.__init__(\n           \
+      \ self,\n            name='Audio to Bits (PCM16)',\n            in_sig=[np.float32],\n\
+      \            out_sig=[np.int8],\n            interp=16\n        )\n\n    def\
+      \ work(self, input_items, output_items):\n        in_s = input_items[0]\n  \
+      \      out_b = output_items[0]\n        pcm = np.clip(in_s * 32767.0, -32768,\
+      \ 32767).astype(np.int16)\n        raw = np.frombuffer(pcm.tobytes(), dtype=np.uint8)\n\
+      \        bits = np.unpackbits(raw)\n        out_b[:len(bits)] = bits\n     \
+      \   return len(bits)\n"
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    _io_cache: ('Audio to Bits (PCM16)', 'blk', [], [('0', 'float', 1)], [('0', 'byte',
+      1)], 'Converts float32 audio samples to 16-bit PCM bits (interp=16)', [])
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [192, 384.0]
+    rotation: 0
+    state: enabled
+- name: epy_block_bits_to_audio
+  id: epy_block
+  parameters:
+    _source_code: "import numpy as np\nfrom gnuradio import gr\n\nclass blk(gr.decim_block):\n\
+      \    \"\"\"Converts 16-bit PCM bits back to float32 audio (decim=16)\"\"\"\n\
+      \    def __init__(self):\n        gr.decim_block.__init__(\n            self,\n\
+      \            name='Bits to Audio (PCM16)',\n            in_sig=[np.int8],\n\
+      \            out_sig=[np.float32],\n            decim=16\n        )\n\n    def\
+      \ work(self, input_items, output_items):\n        in_b = input_items[0]\n  \
+      \      out_s = output_items[0]\n        n_out = len(out_s)\n        bits = np.frombuffer(in_b[:n_out*16],\
+      \ dtype=np.uint8) & 1\n        packed = np.packbits(bits)\n        pcm = np.frombuffer(packed.tobytes(),\
+      \ dtype=np.int16)\n        out_s[:n_out] = pcm.astype(np.float32) / 32767.0\n\
+      \        return n_out\n"
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    _io_cache: ('Bits to Audio (PCM16)', 'blk', [], [('0', 'byte', 1)], [('0', 'float',
+      1)], 'Converts 16-bit PCM bits back to float32 audio (decim=16)', [])
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1088, 384.0]
+    rotation: 0
+    state: enabled
+- name: qtgui_time_sink_x_0
+  id: qtgui_time_sink_x
+  parameters:
+    affinity: ''
+    alias: ''
+    alpha1: '1.0'
+    alpha10: '1.0'
+    alpha2: '1.0'
+    alpha3: '1.0'
+    alpha4: '1.0'
+    alpha5: '1.0'
+    alpha6: '1.0'
+    alpha7: '1.0'
+    alpha8: '1.0'
+    alpha9: '1.0'
+    autoscale: 'False'
+    axislabels: 'True'
+    color1: blue
+    color10: dark blue
+    color2: red
+    color3: green
+    color4: black
+    color5: cyan
+    color6: magenta
+    color7: yellow
+    color8: dark red
+    color9: dark green
+    comment: ''
+    ctrlpanel: 'False'
+    entags: 'False'
+    grid: 'True'
+    gui_hint: ''
+    label1: Original Audio
+    label10: Signal 10
+    label2: Reconstructed Audio
+    label3: Reconstruction Error (x1000)
+    label4: Signal 4
+    label5: Signal 5
+    label6: Signal 6
+    label7: Signal 7
+    label8: Signal 8
+    label9: Signal 9
+    legend: 'True'
+    marker1: '-1'
+    marker10: '-1'
+    marker2: '-1'
+    marker3: '-1'
+    marker4: '-1'
+    marker5: '-1'
+    marker6: '-1'
+    marker7: '-1'
+    marker8: '-1'
+    marker9: '-1'
+    name: '"Audio Fidelity Comparison"'
+    nconnections: '2'
+    size: '1024'
+    srate: audio_rate
+    stemplot: 'False'
+    style1: '1'
+    style10: '1'
+    style2: '2'
+    style3: '1'
+    style4: '1'
+    style5: '1'
+    style6: '1'
+    style7: '1'
+    style8: '1'
+    style9: '1'
+    tr_chan: '0'
+    tr_delay: '0'
+    tr_level: '0.0'
+    tr_mode: qtgui.TRIG_MODE_FREE
+    tr_slope: qtgui.TRIG_SLOPE_POS
+    tr_tag: '""'
+    type: float
+    update_time: '0.10'
+    width1: '2'
+    width10: '1'
+    width2: '1'
+    width3: '1'
+    width4: '1'
+    width5: '1'
+    width6: '1'
+    width7: '1'
+    width8: '1'
+    width9: '1'
+    ylabel: Amplitude
+    ymax: '1.1'
+    ymin: '-1.1'
+    yunit: '""'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [912, 128.0]
+    rotation: 0
+    state: enabled
+
+connections:
+- [audio_source_0, '0', epy_block_audio_to_bits, '0']
+- [audio_source_0, '0', qtgui_time_sink_x_0, '0']
+- [blocks_repack_bits_bb_0, '0', epy_block_bits_to_audio, '0']
+- [blocks_repack_bits_bb_0_0, '0', blocks_repack_bits_bb_0, '0']
+- [blocks_repack_bits_bb_0_0, '0', digital_scrambler_bb_0, '0']
+- [blocks_wavfile_source_0, '0', epy_block_audio_to_bits, '0']
+- [blocks_wavfile_source_0, '0', qtgui_time_sink_x_0, '0']
+- [digital_descrambler_bb_0, '0', blocks_repack_bits_bb_0, '0']
+- [digital_scrambler_bb_0, '0', digital_descrambler_bb_0, '0']
+- [epy_block_audio_to_bits, '0', blocks_repack_bits_bb_0_0, '0']
+- [epy_block_bits_to_audio, '0', audio_sink_0, '0']
+- [epy_block_bits_to_audio, '0', qtgui_time_sink_x_0, '1']
+
+metadata:
+  file_format: 1
+  grc_version: 3.10.12.0

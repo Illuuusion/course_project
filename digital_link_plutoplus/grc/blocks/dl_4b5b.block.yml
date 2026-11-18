@@ -1,0 +1,22 @@
+id: dl_4b5b
+label: 4B/5B
+category: '[Digital Link Pluto+]'
+flags:
+- python
+parameters:
+- id: config_path
+  label: Config JSON
+  dtype: file_open
+  default: config/default.json
+inputs:
+- domain: stream
+  dtype: byte
+  vlen: 82
+outputs:
+- domain: stream
+  dtype: byte
+  vlen: 820
+templates:
+  imports: from digital_link import gr_blocks as dl
+  make: dl.BlockEncode(config_path=${config_path})
+file_format: 1

@@ -1,0 +1,216 @@
+options:
+  parameters:
+    id: pluto_tx
+    title: Pluto+ TX / RF OFF
+    output_language: python
+    generate_options: qt_gui
+    run: 'True'
+    run_options: run
+    catch_exceptions: 'True'
+    description: 4B/5B -> PN -> K3 (7,5) -> BPSK/RRC; packet CRC32; project local
+      blocks
+    author: Course project
+  states:
+    coordinate:
+    - 8
+    - 8
+blocks:
+- name: samp_rate
+  id: variable
+  parameters:
+    value: '2000000'
+  states:
+    coordinate:
+    - 240
+    - 8
+    rotation: 0
+    state: enabled
+- name: frame_symbols
+  id: variable
+  parameters:
+    value: '1836'
+  states:
+    coordinate:
+    - 420
+    - 8
+    rotation: 0
+    state: enabled
+- name: project_paths
+  id: import
+  parameters:
+    imports: from digital_link.paths import project_path
+  states:
+    coordinate:
+    - 240
+    - 92
+    rotation: 0
+    state: enabled
+- name: input_file
+  id: parameter
+  parameters:
+    value: project_path('examples/message.txt')
+    type: str
+  states:
+    coordinate:
+    - 600
+    - 8
+    rotation: 0
+    state: enabled
+- name: config_path
+  id: parameter
+  parameters:
+    value: project_path('config/default.json')
+    type: str
+  states:
+    coordinate:
+    - 820
+    - 8
+    rotation: 0
+    state: enabled
+- name: output_file
+  id: parameter
+  parameters:
+    value: project_path('results/grc_received.bin')
+    type: str
+  states:
+    coordinate:
+    - 1060
+    - 8
+    rotation: 0
+    state: enabled
+- name: packets
+  id: dl_packet_source
+  parameters:
+    filename: input_file
+    repeat: 'False'
+    config_path: config_path
+  states:
+    coordinate:
+    - 16
+    - 180
+    rotation: 0
+    state: enabled
+- name: block_code
+  id: dl_4b5b
+  parameters:
+    config_path: config_path
+  states:
+    coordinate:
+    - 296
+    - 180
+    rotation: 0
+    state: enabled
+- name: pn
+  id: dl_scramble
+  parameters:
+    config_path: config_path
+  states:
+    coordinate:
+    - 576
+    - 180
+    rotation: 0
+    state: enabled
+- name: fec
+  id: dl_conv
+  parameters:
+    config_path: config_path
+  states:
+    coordinate:
+    - 856
+    - 180
+    rotation: 0
+    state: enabled
+- name: framer
+  id: dl_frame
+  parameters:
+    config_path: config_path
+  states:
+    coordinate:
+    - 1136
+    - 180
+    rotation: 0
+    state: enabled
+- name: bpsk_rrc
+  id: dl_modulate
+  parameters:
+    config_path: config_path
+    pad_samples: '32768'
+  states:
+    coordinate:
+    - 1416
+    - 180
+    rotation: 0
+    state: enabled
+- name: rf_scale
+  id: blocks_multiply_const_vxx
+  parameters:
+    type: complex
+    const: '0.5'
+  states:
+    coordinate:
+    - 1700
+    - 180
+    rotation: 0
+    state: enabled
+- name: pluto_iio_sink
+  id: dl_pluto_sink
+  parameters:
+    uri: ''''''
+    sample_rate: samp_rate
+    config_path: config_path
+  states:
+    coordinate:
+    - 1900
+    - 180
+    rotation: 0
+    state: enabled
+- name: spectrum
+  id: qtgui_freq_sink_x
+  parameters:
+    name: TX baseband
+    type: complex
+    srate: samp_rate
+    nconnections: '1'
+    gui_hint: 0,0,1,2
+  states:
+    coordinate:
+    - 2000
+    - 420
+    rotation: 0
+    state: enabled
+connections:
+- - packets
+  - '0'
+  - block_code
+  - '0'
+- - block_code
+  - '0'
+  - pn
+  - '0'
+- - pn
+  - '0'
+  - fec
+  - '0'
+- - fec
+  - '0'
+  - framer
+  - '0'
+- - framer
+  - '0'
+  - bpsk_rrc
+  - '0'
+- - bpsk_rrc
+  - '0'
+  - rf_scale
+  - '0'
+- - rf_scale
+  - '0'
+  - pluto_iio_sink
+  - '0'
+- - bpsk_rrc
+  - '0'
+  - spectrum
+  - '0'
+metadata:
+  file_format: 1
+  grc_version: 3.10.12.0

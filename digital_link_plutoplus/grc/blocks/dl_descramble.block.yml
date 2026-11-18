@@ -1,0 +1,22 @@
+id: dl_descramble
+label: Additive PN descrambler / frame reset
+category: '[Digital Link Pluto+]'
+flags:
+- python
+parameters:
+- id: config_path
+  label: Config JSON
+  dtype: file_open
+  default: config/default.json
+inputs:
+- domain: stream
+  dtype: byte
+  vlen: 820
+outputs:
+- domain: stream
+  dtype: byte
+  vlen: 820
+templates:
+  imports: from digital_link import gr_blocks as dl
+  make: dl.Scramble(config_path=${config_path},inverse=True)
+file_format: 1

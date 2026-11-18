@@ -1,0 +1,30 @@
+id: dl_arq_receiver
+label: ARQ / CRC32 / file / ACK
+category: '[Digital Link Pluto+]'
+flags:
+- python
+parameters:
+- id: config_path
+  label: Config JSON
+  dtype: file_open
+  default: config/default.json
+- id: filename
+  label: Recovered file
+  dtype: file_save
+  default: results/arq_received.bin
+- id: ack_only
+  label: Receive acknowledgements only
+  dtype: bool
+  default: 'False'
+inputs:
+- domain: stream
+  dtype: byte
+  vlen: 82
+outputs:
+- domain: message
+  id: ack
+  optional: false
+templates:
+  imports: from digital_link import gr_arq as arq
+  make: arq.PacketReceiver(filename=${filename},config_path=${config_path},acknowledgements_only=${ack_only})
+file_format: 1

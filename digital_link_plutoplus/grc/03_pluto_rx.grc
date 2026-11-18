@@ -1,0 +1,269 @@
+options:
+  parameters:
+    id: pluto_rx
+    title: Pluto+ RX
+    output_language: python
+    generate_options: qt_gui
+    run: 'True'
+    run_options: run
+    catch_exceptions: 'True'
+    description: 4B/5B -> PN -> K3 (7,5) -> BPSK/RRC; packet CRC32; project local
+      blocks
+    author: Course project
+  states:
+    coordinate:
+    - 8
+    - 8
+blocks:
+- name: samp_rate
+  id: variable
+  parameters:
+    value: '2000000'
+  states:
+    coordinate:
+    - 240
+    - 8
+    rotation: 0
+    state: enabled
+- name: frame_symbols
+  id: variable
+  parameters:
+    value: '1836'
+  states:
+    coordinate:
+    - 420
+    - 8
+    rotation: 0
+    state: enabled
+- name: project_paths
+  id: import
+  parameters:
+    imports: from digital_link.paths import project_path
+  states:
+    coordinate:
+    - 240
+    - 92
+    rotation: 0
+    state: enabled
+- name: input_file
+  id: parameter
+  parameters:
+    value: project_path('examples/message.txt')
+    type: str
+  states:
+    coordinate:
+    - 600
+    - 8
+    rotation: 0
+    state: enabled
+- name: config_path
+  id: parameter
+  parameters:
+    value: project_path('config/default.json')
+    type: str
+  states:
+    coordinate:
+    - 820
+    - 8
+    rotation: 0
+    state: enabled
+- name: output_file
+  id: parameter
+  parameters:
+    value: project_path('results/grc_received.bin')
+    type: str
+  states:
+    coordinate:
+    - 1060
+    - 8
+    rotation: 0
+    state: enabled
+- name: rx_frequency
+  id: variable
+  parameters:
+    value: '915000000'
+  states:
+    coordinate:
+    - 1260
+    - 8
+    rotation: 0
+    state: enabled
+- name: rx_bandwidth
+  id: variable
+  parameters:
+    value: '1000000'
+  states:
+    coordinate:
+    - 1440
+    - 8
+    rotation: 0
+    state: enabled
+- name: pluto_iio_source
+  id: dl_pluto_source
+  parameters:
+    uri: ''''''
+    sample_rate: samp_rate
+    frequency: rx_frequency
+    bandwidth: rx_bandwidth
+    config_path: config_path
+  states:
+    coordinate:
+    - 16
+    - 180
+    rotation: 0
+    state: enabled
+- name: receiver_sync
+  id: dl_synchronize
+  parameters:
+    config_path: config_path
+  states:
+    coordinate:
+    - 280
+    - 180
+    rotation: 0
+    state: enabled
+- name: deframer
+  id: dl_deframe
+  parameters:
+    config_path: config_path
+  states:
+    coordinate:
+    - 1380
+    - 420
+    rotation: 0
+    state: enabled
+- name: viterbi
+  id: dl_viterbi
+  parameters:
+    config_path: config_path
+  states:
+    coordinate:
+    - 1100
+    - 420
+    rotation: 0
+    state: enabled
+- name: inverse_pn
+  id: dl_descramble
+  parameters:
+    config_path: config_path
+  states:
+    coordinate:
+    - 820
+    - 420
+    rotation: 0
+    state: enabled
+- name: inverse_block_code
+  id: dl_5b4b
+  parameters:
+    config_path: config_path
+  states:
+    coordinate:
+    - 540
+    - 420
+    rotation: 0
+    state: enabled
+- name: recovered_file
+  id: dl_packet_sink
+  parameters:
+    config_path: config_path
+    filename: output_file
+  states:
+    coordinate:
+    - 260
+    - 420
+    rotation: 0
+    state: enabled
+- name: symbol_stream
+  id: blocks_vector_to_stream
+  parameters:
+    type: complex
+    num_items: frame_symbols
+    vlen: '1'
+  states:
+    coordinate:
+    - 1000
+    - 840
+    rotation: 0
+    state: enabled
+- name: constellation
+  id: qtgui_const_sink_x
+  parameters:
+    name: Synchronized BPSK
+    type: complex
+    nconnections: '1'
+    grid: 'True'
+    gui_hint: 1,0,1,1
+  states:
+    coordinate:
+    - 1280
+    - 840
+    rotation: 0
+    state: enabled
+- name: discard_positions
+  id: blocks_null_sink
+  parameters:
+    type: float
+  states:
+    coordinate:
+    - 1400
+    - 180
+    rotation: 0
+    state: enabled
+- name: spectrum
+  id: qtgui_freq_sink_x
+  parameters:
+    name: RX baseband
+    type: complex
+    srate: samp_rate
+    nconnections: '1'
+    gui_hint: 0,0,1,2
+  states:
+    coordinate:
+    - 2000
+    - 420
+    rotation: 0
+    state: enabled
+connections:
+- - pluto_iio_source
+  - '0'
+  - receiver_sync
+  - '0'
+- - receiver_sync
+  - '0'
+  - deframer
+  - '0'
+- - deframer
+  - '0'
+  - viterbi
+  - '0'
+- - viterbi
+  - '0'
+  - inverse_pn
+  - '0'
+- - inverse_pn
+  - '0'
+  - inverse_block_code
+  - '0'
+- - inverse_block_code
+  - '0'
+  - recovered_file
+  - '0'
+- - receiver_sync
+  - '1'
+  - symbol_stream
+  - '0'
+- - symbol_stream
+  - '0'
+  - constellation
+  - '0'
+- - receiver_sync
+  - '2'
+  - discard_positions
+  - '0'
+- - pluto_iio_source
+  - '0'
+  - spectrum
+  - '0'
+metadata:
+  file_format: 1
+  grc_version: 3.10.12.0

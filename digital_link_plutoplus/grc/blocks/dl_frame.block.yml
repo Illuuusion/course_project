@@ -1,0 +1,22 @@
+id: dl_frame
+label: Uncoded preamble + sync + protected body
+category: '[Digital Link Pluto+]'
+flags:
+- python
+parameters:
+- id: config_path
+  label: Config JSON
+  dtype: file_open
+  default: config/default.json
+inputs:
+- domain: stream
+  dtype: byte
+  vlen: 1644
+outputs:
+- domain: stream
+  dtype: byte
+  vlen: 1836
+templates:
+  imports: from digital_link import gr_blocks as dl
+  make: dl.AddTraining(config_path=${config_path})
+file_format: 1

@@ -1,0 +1,25 @@
+id: dl_modulate
+label: BPSK 0=+1 / 1=-1 + TX RRC
+category: '[Digital Link Pluto+]'
+flags:
+- python
+parameters:
+- id: config_path
+  label: Config JSON
+  dtype: file_open
+  default: config/default.json
+- id: pad_samples
+  label: Extra zero IQ samples per burst (IIO flushing)
+  dtype: int
+  default: '0'
+inputs:
+- domain: stream
+  dtype: byte
+  vlen: 1836
+outputs:
+- domain: stream
+  dtype: complex
+templates:
+  imports: from digital_link import gr_blocks as dl
+  make: dl.Modulate(config_path=${config_path},pad_samples=${pad_samples})
+file_format: 1

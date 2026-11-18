@@ -1,0 +1,20 @@
+id: dl_text_monitor
+label: TX / recovered UTF-8 text (CRC checked)
+category: '[Digital Link Pluto+]'
+flags:
+- python
+parameters:
+- id: filename
+  label: Source file
+  dtype: file_open
+  default: examples/message.txt
+- id: gui_hint
+  label: GUI Hint
+  dtype: gui_hint
+  hide: part
+templates:
+  imports: from digital_link.demo_view import TextMonitor
+  make: 'TextMonitor(${filename}, lambda: self.recovered_file, parent=self)
+
+    ${gui_hint() % ("self." + str(id))}'
+file_format: 1

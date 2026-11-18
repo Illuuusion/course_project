@@ -1,0 +1,502 @@
+{
+  "repository_present": false,
+  "git_status_output": "fatal: not a git repository (or any of the parent directories): .git\n",
+  "review_mode": "git diff --no-index from empty file; all new files, no commits",
+  "files": [
+    {
+      "path": ".gitignore",
+      "sha256": "78eec8f9daf9438a75f032e3563e87f9eddaed9bb3952003362a8507b90db6aa",
+      "diff_check_exit": 1,
+      "diff_check": "",
+      "whitespace_failure": false
+    },
+    {
+      "path": "README_RU.md",
+      "sha256": "2a2987c18e4ea989263952d2ff751eba33486dfd771e3b763a7d58e0d7e6d9c0",
+      "diff_check_exit": 1,
+      "diff_check": "",
+      "whitespace_failure": false
+    },
+    {
+      "path": "config/default.json",
+      "sha256": "6d545ec9f993ae0eb1d12125e9d8a136de8783ab45b2fa0029b81f53cf72ff76",
+      "diff_check_exit": 1,
+      "diff_check": "",
+      "whitespace_failure": false
+    },
+    {
+      "path": "docs/ARCHITECTURE_RU.md",
+      "sha256": "18612acbae2ef060170b411c752237b5cec36d86ae0d89a1406cb36a47061801",
+      "diff_check_exit": 1,
+      "diff_check": "",
+      "whitespace_failure": false
+    },
+    {
+      "path": "docs/HARDWARE_CHECKLIST_RU.md",
+      "sha256": "8f537cbc7d9382b9d739f7c6a399b59c75f7be49bc94513458e08fb24f94dd03",
+      "diff_check_exit": 1,
+      "diff_check": "",
+      "whitespace_failure": false
+    },
+    {
+      "path": "docs/REFERENCE_ARCHIVE_AUDIT_RU.md",
+      "sha256": "59b050345e58bdb8e37e4647fe2bed0b682f97e289475316cec9adb45a233cac",
+      "diff_check_exit": 1,
+      "diff_check": "",
+      "whitespace_failure": false
+    },
+    {
+      "path": "docs/TEST_RESULTS_RU.md",
+      "sha256": "292b67520037406b3cd5a4846c5e0060506328d5d59e44c375a12704d36d1dcd",
+      "diff_check_exit": 1,
+      "diff_check": "",
+      "whitespace_failure": false
+    },
+    {
+      "path": "docs/THEORY_RU.md",
+      "sha256": "dcca375bc109d979d0afbc1dc153a34c979875e69e5e5fd0f8b2b57dee06db37",
+      "diff_check_exit": 1,
+      "diff_check": "",
+      "whitespace_failure": false
+    },
+    {
+      "path": "environment.yml",
+      "sha256": "736b7c2e7cb455531bdf5f484ca956637bea767ce8262640eaa83c4551c3f449",
+      "diff_check_exit": 1,
+      "diff_check": "",
+      "whitespace_failure": false
+    },
+    {
+      "path": "grc/01_link_simulation.grc",
+      "sha256": "1d32d0e9247ba909014b7ba4d857efcb132af2dde225729032f922879f14501a",
+      "diff_check_exit": 1,
+      "diff_check": "",
+      "whitespace_failure": false
+    },
+    {
+      "path": "grc/02_pluto_tx.grc",
+      "sha256": "3650e6cd1f91154fc116575d02bac73554f1e17b8b45d057360d7811b3ce5916",
+      "diff_check_exit": 1,
+      "diff_check": "",
+      "whitespace_failure": false
+    },
+    {
+      "path": "grc/03_pluto_rx.grc",
+      "sha256": "7ed1e5f7c2cd4d1d56326511e8afbc24ed3ada3ac79c50e74e7a119eb8a7586b",
+      "diff_check_exit": 1,
+      "diff_check": "",
+      "whitespace_failure": false
+    },
+    {
+      "path": "grc/blocks/dl_4b5b.block.yml",
+      "sha256": "28cbf26ed1a31b6c349c169abd0a26ad709b831f17166ec8b522cf03ce0d665a",
+      "diff_check_exit": 1,
+      "diff_check": "",
+      "whitespace_failure": false
+    },
+    {
+      "path": "grc/blocks/dl_5b4b.block.yml",
+      "sha256": "0c1ea702f50bd5e5f9b8f01b6046b8bfe40c0854c41711891e09d4f834522c5b",
+      "diff_check_exit": 1,
+      "diff_check": "",
+      "whitespace_failure": false
+    },
+    {
+      "path": "grc/blocks/dl_conv.block.yml",
+      "sha256": "557da1ba814ca3f09802acec402fda7cef2f02cbddc5d57124e4b2841612bee0",
+      "diff_check_exit": 1,
+      "diff_check": "",
+      "whitespace_failure": false
+    },
+    {
+      "path": "grc/blocks/dl_deframe.block.yml",
+      "sha256": "51204da96456bda119efe792f149094d4a8bdd2cf7195d35673a297b40273c37",
+      "diff_check_exit": 1,
+      "diff_check": "",
+      "whitespace_failure": false
+    },
+    {
+      "path": "grc/blocks/dl_descramble.block.yml",
+      "sha256": "093b06b74c0f4ef2fd01d61b810d123203c19a93d8cb7a2aeedfbdda7b66f23e",
+      "diff_check_exit": 1,
+      "diff_check": "",
+      "whitespace_failure": false
+    },
+    {
+      "path": "grc/blocks/dl_frame.block.yml",
+      "sha256": "d3f7543bd6fcfb489f0f0ae428fa7ff98a2299890ee56d2c11d233cbcec43244",
+      "diff_check_exit": 1,
+      "diff_check": "",
+      "whitespace_failure": false
+    },
+    {
+      "path": "grc/blocks/dl_metrics.block.yml",
+      "sha256": "4570467238f1fa7b277518d0e3f4d858fbd60efe4df29d7f0b5ec9800b4d31ef",
+      "diff_check_exit": 1,
+      "diff_check": "",
+      "whitespace_failure": false
+    },
+    {
+      "path": "grc/blocks/dl_modulate.block.yml",
+      "sha256": "907af3e15c5affb88f029deb515caedf6e8dbe84a097f5fe90888e9c14438bf6",
+      "diff_check_exit": 1,
+      "diff_check": "",
+      "whitespace_failure": false
+    },
+    {
+      "path": "grc/blocks/dl_packet_sink.block.yml",
+      "sha256": "e6f31a011bd61a04b7d3fa5109922ba54c29de956780ff2d1745cbbff1f3196f",
+      "diff_check_exit": 1,
+      "diff_check": "",
+      "whitespace_failure": false
+    },
+    {
+      "path": "grc/blocks/dl_packet_source.block.yml",
+      "sha256": "d7721f2efef1b16014c8edd39dfa1d784eb6523726f17ddf82db23dabbc546ae",
+      "diff_check_exit": 1,
+      "diff_check": "",
+      "whitespace_failure": false
+    },
+    {
+      "path": "grc/blocks/dl_pluto_sink.block.yml",
+      "sha256": "8798e85b6d76e6a0e370932b3a9d4de527f5984fe7f0b06d51c73d99d38ca0b6",
+      "diff_check_exit": 1,
+      "diff_check": "",
+      "whitespace_failure": false
+    },
+    {
+      "path": "grc/blocks/dl_pluto_source.block.yml",
+      "sha256": "9784d12d02c686c73b7365059244cf71b00d824118fd5b29813fe89f9076cd9b",
+      "diff_check_exit": 1,
+      "diff_check": "",
+      "whitespace_failure": false
+    },
+    {
+      "path": "grc/blocks/dl_scramble.block.yml",
+      "sha256": "69640daf19fd28dc10227a60c6cf508640efb04384cc34756edc3b6741c31771",
+      "diff_check_exit": 1,
+      "diff_check": "",
+      "whitespace_failure": false
+    },
+    {
+      "path": "grc/blocks/dl_synchronize.block.yml",
+      "sha256": "7fed4a985915cadec5d0741f110ae14547db3c44d702f6ddbccf7c85f8fbade9",
+      "diff_check_exit": 1,
+      "diff_check": "",
+      "whitespace_failure": false
+    },
+    {
+      "path": "grc/blocks/dl_viterbi.block.yml",
+      "sha256": "6e00303c3a9894cb5763ad22fc99341813c1f91df4fa78feae7d5bad9571ab33",
+      "diff_check_exit": 1,
+      "diff_check": "",
+      "whitespace_failure": false
+    },
+    {
+      "path": "grc/generated/link_simulation.py",
+      "sha256": "5df7fe7a59e56592f81204137685ed589c57ce49a7322b0ce226e8627df4c9df",
+      "diff_check_exit": 1,
+      "diff_check": "",
+      "whitespace_failure": false
+    },
+    {
+      "path": "grc/generated/pluto_rx.py",
+      "sha256": "a61c82ceee183d447e87af0e768890ca266b6a3e565a48dc4701b1efb8917da0",
+      "diff_check_exit": 1,
+      "diff_check": "",
+      "whitespace_failure": false
+    },
+    {
+      "path": "grc/generated/pluto_tx.py",
+      "sha256": "1fd7ebe8445b957348a45c4e06f31dd41b317322c5b9d3561c9f3ae7d00bc2c4",
+      "diff_check_exit": 1,
+      "diff_check": "",
+      "whitespace_failure": false
+    },
+    {
+      "path": "pyproject.toml",
+      "sha256": "44ad8c92979e05c2795f6a7b90f1a005bb733d0c049bc247ce9411a47a1bfd61",
+      "diff_check_exit": 1,
+      "diff_check": "",
+      "whitespace_failure": false
+    },
+    {
+      "path": "requirements/conda-osx-arm64-explicit.txt",
+      "sha256": "ce113cfb875079e834c038eed25e5051341d12cb99c2c093bd1613fd0f48a95d",
+      "diff_check_exit": 1,
+      "diff_check": "",
+      "whitespace_failure": false
+    },
+    {
+      "path": "requirements/core.txt",
+      "sha256": "08dac09059ed066db323eae649fd27219da89fd36a8e20a94af838c1e29f973d",
+      "diff_check_exit": 1,
+      "diff_check": "",
+      "whitespace_failure": false
+    },
+    {
+      "path": "scripts/audit_environment.py",
+      "sha256": "f0a1da50355220f0e640f7c50b1b51f8e964176fe3145de62beede5cceb67778",
+      "diff_check_exit": 1,
+      "diff_check": "",
+      "whitespace_failure": false
+    },
+    {
+      "path": "scripts/audit_reference.py",
+      "sha256": "52eece7162b42e2d5919d617a028c32a5183f029bcb776f1ffe0d3baae415777",
+      "diff_check_exit": 1,
+      "diff_check": "",
+      "whitespace_failure": false
+    },
+    {
+      "path": "scripts/build_grc.py",
+      "sha256": "c91778de44ec3c5189c1296a8c80421c9412657cdb1af4ecd5a9735fadd164f2",
+      "diff_check_exit": 1,
+      "diff_check": "",
+      "whitespace_failure": false
+    },
+    {
+      "path": "scripts/calibrate_gnuradio_noise.py",
+      "sha256": "ca704c22487028d13dd85f70a3b07b021869c9a051a2b535ca5fc146d0303fab",
+      "diff_check_exit": 1,
+      "diff_check": "",
+      "whitespace_failure": false
+    },
+    {
+      "path": "scripts/check_environment.sh",
+      "sha256": "5638e881fbabf7cce233ad830df4d5e09a0ed17cc8875f14c4fdec3b0ac16183",
+      "diff_check_exit": 1,
+      "diff_check": "",
+      "whitespace_failure": false
+    },
+    {
+      "path": "scripts/check_pluto.sh",
+      "sha256": "234f7ae1768f1610d20695d7c3337232c7522202b2acf55de2d026e1f4e30377",
+      "diff_check_exit": 1,
+      "diff_check": "",
+      "whitespace_failure": false
+    },
+    {
+      "path": "scripts/compile_grc.sh",
+      "sha256": "b9e66833a228444f5ddf75e714a1bcd60ce270668ebcf3bc3ac097582a3fab6c",
+      "diff_check_exit": 1,
+      "diff_check": "",
+      "whitespace_failure": false
+    },
+    {
+      "path": "scripts/env.sh",
+      "sha256": "928b7dcc1ec7276ed89ce5e158d5e5f73846f11972c1c5716d3f0240d46b2608",
+      "diff_check_exit": 1,
+      "diff_check": "",
+      "whitespace_failure": false
+    },
+    {
+      "path": "scripts/open_grc.sh",
+      "sha256": "eb28b839a51b91e2a36c489053cf35cc00a662f0c53c3b69c5dbf321980e743f",
+      "diff_check_exit": 1,
+      "diff_check": "",
+      "whitespace_failure": false
+    },
+    {
+      "path": "scripts/radio.py",
+      "sha256": "af27da6ad224c36311a9ee77ed37736d142ff73ee59a2b8237dbb38845652e8c",
+      "diff_check_exit": 1,
+      "diff_check": "",
+      "whitespace_failure": false
+    },
+    {
+      "path": "scripts/report_results.py",
+      "sha256": "013ade5f3dee1c524667db07510d2643e4a72630a6cb5ae9be36de7dfd55e524",
+      "diff_check_exit": 1,
+      "diff_check": "",
+      "whitespace_failure": false
+    },
+    {
+      "path": "scripts/review_project.py",
+      "sha256": "f2bd3d8d55194680f5a27227e2b2a762e703c2db90d6a71f911faae3cfd2ed16",
+      "diff_check_exit": 1,
+      "diff_check": "",
+      "whitespace_failure": false
+    },
+    {
+      "path": "scripts/run_gr_simulation.py",
+      "sha256": "6df89661d19d3b766c6a6761f3908d84fcc4e1850b301832a8a93ea47dd202dc",
+      "diff_check_exit": 1,
+      "diff_check": "",
+      "whitespace_failure": false
+    },
+    {
+      "path": "scripts/run_gr_simulation.sh",
+      "sha256": "b691c35f2f6e120963fa26ccc2f1222f946e83e64da4d2ab25a3be9def280e5d",
+      "diff_check_exit": 1,
+      "diff_check": "",
+      "whitespace_failure": false
+    },
+    {
+      "path": "scripts/run_rx.sh",
+      "sha256": "6ff818a7bfbaad418e7d250179da9ef6110b7ed1bfb55992112ea99f3a906ea5",
+      "diff_check_exit": 1,
+      "diff_check": "",
+      "whitespace_failure": false
+    },
+    {
+      "path": "scripts/run_simulation.sh",
+      "sha256": "90dae1405566fcb2d37c005660c345932f553312b80d5e255adf999cfc559830",
+      "diff_check_exit": 1,
+      "diff_check": "",
+      "whitespace_failure": false
+    },
+    {
+      "path": "scripts/run_tests.sh",
+      "sha256": "4418fddcdee7402cc3fd6ffcbedf613fe8780643ab947bf0fb9738b0e33a0b0c",
+      "diff_check_exit": 1,
+      "diff_check": "",
+      "whitespace_failure": false
+    },
+    {
+      "path": "scripts/run_tx.sh",
+      "sha256": "932501dcabac00a3ebe8ddd03c6a3d8d5f4cdcfdd1449c41fe555f1d33dfc0d8",
+      "diff_check_exit": 1,
+      "diff_check": "",
+      "whitespace_failure": false
+    },
+    {
+      "path": "scripts/setup_macos.sh",
+      "sha256": "81ae11fb0a67ef381e86f1b73b8b366b89c5cf3d8eae6fd1b4ec1024521f9eb7",
+      "diff_check_exit": 1,
+      "diff_check": "",
+      "whitespace_failure": false
+    },
+    {
+      "path": "scripts/verify_gr_adapters.py",
+      "sha256": "2b9d833faa676645b1a766c40ea79594028272d5bc673b3e93c04d6a255d7ebc",
+      "diff_check_exit": 1,
+      "diff_check": "",
+      "whitespace_failure": false
+    },
+    {
+      "path": "src/digital_link/__init__.py",
+      "sha256": "6f46bbb0b4c5ca53413eea56707563d63c3b95cbdf92127c7479128595f3ac99",
+      "diff_check_exit": 1,
+      "diff_check": "",
+      "whitespace_failure": false
+    },
+    {
+      "path": "src/digital_link/block_4b5b.py",
+      "sha256": "ebbd0c177acd11c621b82222474e15dd824623502e80afc7bc98367f4f8265e5",
+      "diff_check_exit": 1,
+      "diff_check": "",
+      "whitespace_failure": false
+    },
+    {
+      "path": "src/digital_link/bpsk.py",
+      "sha256": "5b3930773bceae7e25ec4d0d6ae0dabd61d18a069d4875e0070ded67e2accf59",
+      "diff_check_exit": 1,
+      "diff_check": "",
+      "whitespace_failure": false
+    },
+    {
+      "path": "src/digital_link/config.py",
+      "sha256": "fd390df2cfa3faf7087fa2977af4bba9b2867345dc28fe949da59a9ada91dcd9",
+      "diff_check_exit": 1,
+      "diff_check": "",
+      "whitespace_failure": false
+    },
+    {
+      "path": "src/digital_link/convolutional.py",
+      "sha256": "60dee1916be0a0209db408b055bcb093b9452d2733330bc0220e4b6a0798e03e",
+      "diff_check_exit": 1,
+      "diff_check": "",
+      "whitespace_failure": false
+    },
+    {
+      "path": "src/digital_link/framing.py",
+      "sha256": "3a17cb41259b2c9c4fe403ad462b0072f271015e30167feea440e3948e9efceb",
+      "diff_check_exit": 1,
+      "diff_check": "",
+      "whitespace_failure": false
+    },
+    {
+      "path": "src/digital_link/gr_blocks.py",
+      "sha256": "2013221b9df4bbfc126b60edc407777e13a4c226cc219f24280a2d0dfcd071e8",
+      "diff_check_exit": 1,
+      "diff_check": "",
+      "whitespace_failure": false
+    },
+    {
+      "path": "src/digital_link/metrics.py",
+      "sha256": "53f950ca8baf680af0d8b5cf01fbf11f09f9718275d5f7b0bfcf9bb85d620b59",
+      "diff_check_exit": 1,
+      "diff_check": "",
+      "whitespace_failure": false
+    },
+    {
+      "path": "src/digital_link/packet.py",
+      "sha256": "8bede52e7d24a2b46ac174db7a1577a23879ccfcdb5358e4a2c37b84e5240ba2",
+      "diff_check_exit": 1,
+      "diff_check": "",
+      "whitespace_failure": false
+    },
+    {
+      "path": "src/digital_link/pluto.py",
+      "sha256": "e4825c7f373a37122f7bf9dc3cd746ec5bd3a0756f440bd18013414974922241",
+      "diff_check_exit": 1,
+      "diff_check": "",
+      "whitespace_failure": false
+    },
+    {
+      "path": "src/digital_link/scrambler.py",
+      "sha256": "ec0a588e6feec7117bc7db59a25594423823754637062c0b3898b99aaa53cbe6",
+      "diff_check_exit": 1,
+      "diff_check": "",
+      "whitespace_failure": false
+    },
+    {
+      "path": "src/digital_link/simulate.py",
+      "sha256": "d6e59034b1dc279cf02ab53745b4d06dbf2c8c14db5495a72c15d99a48bc9db9",
+      "diff_check_exit": 1,
+      "diff_check": "",
+      "whitespace_failure": false
+    },
+    {
+      "path": "src/digital_link/viterbi.py",
+      "sha256": "136d778139cf45ec4b061f2ae70ca9cb88feb4cf001ae32e9c7d4bf539649ce7",
+      "diff_check_exit": 1,
+      "diff_check": "",
+      "whitespace_failure": false
+    },
+    {
+      "path": "tests/test_core.py",
+      "sha256": "c36c83edd14b09a1abc41b32389634df54e43c1968d7a268d38d4338a9f53bbd",
+      "diff_check_exit": 1,
+      "diff_check": "",
+      "whitespace_failure": false
+    },
+    {
+      "path": "tests/test_measurements.py",
+      "sha256": "a73fdf487b767e9f61bc23c24e797a13b0ff29d2bb1a34c5eec873f3f4f711a9",
+      "diff_check_exit": 1,
+      "diff_check": "",
+      "whitespace_failure": false
+    },
+    {
+      "path": "tests/test_phy.py",
+      "sha256": "d24c2de88638de6ed17b4bd07accc99f4802fa8752d0f0bb1bb95405ddc0372c",
+      "diff_check_exit": 1,
+      "diff_check": "",
+      "whitespace_failure": false
+    },
+    {
+      "path": "tests/test_pluto.py",
+      "sha256": "802dba7fa8c218df1ab54bfc80c289dda99b8e8604cae82543851ade329bb610",
+      "diff_check_exit": 1,
+      "diff_check": "",
+      "whitespace_failure": false
+    }
+  ],
+  "original_inputs_sha256_unchanged": {
+    "GRC_24_10_26.rar": "980c06d2c39e88188f7126234e3628da93e0f76efd15cbc6cc31e9aa3f325064",
+    "Codex_Prompt_GNU_Radio_PlutoPlus_RU.md": "5a05639c1d9207e9a628b2886c8b91ebbcd15204e4bd56c75b8b7532977a0c03"
+  },
+  "whitespace_failures": 0
+}

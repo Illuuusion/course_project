@@ -1,0 +1,16 @@
+{
+  "payload_bytes": 64,
+  "sps": 4,
+  "rolloff": 0.35,
+  "span": 12,
+  "guard_symbols": 16,
+  "sample_rate": 2000000,
+  "iio_buffer_size": 32768,
+  "seed": 20261030,
+  "lfsr_seed": 127,
+  "sync_hex": "1acffc1de53003e2",
+  "max_cfo": 0.0015,
+  "acquisition_threshold": 0.52,
+  "sync_errors": 5,
+  "fec": true
+}

@@ -1,0 +1,29 @@
+id: dl_arq_ack_tx
+label: ACK / BPSK + RRC
+category: '[Digital Link Pluto+]'
+flags:
+- python
+parameters:
+- id: config_path
+  label: Config JSON
+  dtype: file_open
+  default: config/default.json
+- id: pad_samples
+  label: IIO flush zeros
+  dtype: int
+  default: '0'
+- id: drop_first_seq
+  label: Drop first ACK (-1=off)
+  dtype: int
+  default: '-1'
+inputs:
+- domain: message
+  id: ack
+  optional: false
+outputs:
+- domain: stream
+  dtype: complex
+templates:
+  imports: from digital_link import gr_arq as arq
+  make: arq.AckTransmitter(config_path=${config_path},pad_samples=${pad_samples},drop_first_seq=${drop_first_seq})
+file_format: 1

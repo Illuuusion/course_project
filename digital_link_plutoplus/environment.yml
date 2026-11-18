@@ -1,0 +1,13 @@
+name: digital-link-plutoplus
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - gnuradio=3.10.12
+  - gnuradio-iio=3.10.12
+  - libiio
+  - numpy>=1.26
+  - scipy>=1.11
+  - matplotlib>=3.8
+  - pytest>=8
+  - pyyaml>=6

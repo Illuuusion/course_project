@@ -1,0 +1,31 @@
+id: dl_metrics
+label: Simulation BER pre/post FEC / PER
+category: '[Digital Link Pluto+]'
+flags:
+- python
+parameters:
+- id: config_path
+  label: Config JSON
+  dtype: file_open
+  default: config/default.json
+- id: filename
+  label: Reference input (simulation only)
+  dtype: file_open
+  default: examples/message.txt
+inputs:
+- domain: stream
+  dtype: byte
+  vlen: 1836
+- domain: stream
+  dtype: float
+outputs:
+- domain: stream
+  dtype: float
+- domain: stream
+  dtype: float
+- domain: stream
+  dtype: float
+templates:
+  imports: from digital_link import gr_blocks as dl
+  make: dl.SimulationMetrics(filename=${filename},config_path=${config_path})
+file_format: 1
