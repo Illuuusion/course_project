@@ -3,6 +3,7 @@ No reference payload is used for synchronization. Input/output are complex IQ.
 """
 from dataclasses import dataclass
 import numpy as np
+from scipy.fft import fft, ifft
 from scipy.signal import upfirdn, fftconvolve, find_peaks
 from scipy.optimize import minimize_scalar
 from .config import Config
@@ -76,7 +77,14 @@ class BurstReceiver:
         self.offset = 0
         self.discontinuities = 0
         self.acquisitions = 0
-        self.frequencies = np.linspace(-config.max_cfo, config.max_cfo, 9)
+        # Bound the grid spacing even when the hardware search range is widened.
+        half_bins = max(1, int(np.ceil(config.max_cfo / (Config().max_cfo / 4))))
+        self.frequencies = np.linspace(-config.max_cfo, config.max_cfo, 2 * half_bins + 1)
+        self.frequency_step = config.max_cfo / half_bins
+        n = np.arange(len(self.reference))
+        templates = self.reference * np.exp(2j * np.pi * self.frequencies[:, None] * n)
+        self.templates = templates[:, ::-1].conj()
+        self.template_fft = None
 
     def reset(self):
         self.offset += len(self.buffer)
@@ -89,10 +97,13 @@ class BurstReceiver:
         norm = np.sqrt(np.maximum(energy, 1e-20)*np.vdot(ref, ref).real)
         best = np.zeros(len(norm))
         freq_index = np.zeros(len(norm), dtype=int)
-        n = np.arange(len(ref))
-        for i, f in enumerate(self.frequencies):
-            template = ref*np.exp(2j*np.pi*f*n)
-            corr = fftconvolve(x, template[::-1].conj(), mode='valid')
+        # A power-of-two FFT lets successive chunks reuse the template bank.
+        fft_size = 1 << (len(x) + len(ref) - 2).bit_length()
+        if self.template_fft is None or self.template_fft.shape[1] != fft_size:
+            self.template_fft = fft(self.templates, n=fft_size, axis=1)
+        spectrum = fft(x, n=fft_size)
+        for i, template_fft in enumerate(self.template_fft):
+            corr = ifft(spectrum * template_fft)[len(ref)-1:len(x)]
             score = np.abs(corr)/norm
             update = score > best
             best[update], freq_index[update] = score[update], i
@@ -130,7 +141,7 @@ class BurstReceiver:
         def fit(timing):
             z = sample(base+timing+train_n)*self.known
             # Grid first: bounded scalar minimization alone can find a sidelobe.
-            grid = np.linspace(-c.max_cfo/4, c.max_cfo/4, 31)
+            grid = np.linspace(-self.frequency_step, self.frequency_step, 31)
             objective = lambda f: -abs(np.sum(z*np.exp(-2j*np.pi*f*train_n)))
             k = int(np.argmin([objective(f) for f in grid]))
             low, high = grid[max(0,k-1)], grid[min(len(grid)-1,k+1)]

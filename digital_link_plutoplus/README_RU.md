@@ -8,6 +8,10 @@
 
 Для показа преподавателю: [короткий сценарий защиты](docs/DEMO_RU.md). Команда `./scripts/prepare_demo.sh` воспроизводит сравнение BER с FEC/без FEC и пять изображений в `results/demo`. Затем `./scripts/open_grc.sh grc/01_link_simulation.grc` открывает демонстрационную схему: повтор текста, исходный и восстановленный UTF-8 в существующем Qt-окне, созвездие и ползунок шума. Алгоритмы кодирования и приёма сохранены.
 
+## Стенд macOS → Ubuntu
+
+HackRF One подключается к Mac по USB и передаёт файл. Pluto+ подключается к Ubuntu по USB или Ethernet и принимает через SMA-разъём **R1/RX1**. Режим односторонний, без ACK. [Команды установки, подключения, запуска и сверки SHA-256](docs/HARDWARE_CHECKLIST_RU.md#hackrf-one-macos--pluto-ubuntu).
+
 ## Запуск на этом Mac
 
 Из каталога `course_project`:

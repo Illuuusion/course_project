@@ -2,6 +2,52 @@
 
 **Фактический статус: Pluto RX NOT TESTED, Pluto TX NOT TESTED, RF TX OFF.** При проверке на этом Mac IIO-контекст не обнаружен, включая отдельный scan вне песочницы. Поэтому здесь описана будущая процедура, а не выполненный аппаратный опыт.
 
+## HackRF One (macOS) → Pluto+ (Ubuntu)
+
+Кабельный стенд: порт HackRF One → рассчитанный внешний аттенюатор → первый вход Pluto+ с маркировкой **R1/RX1**. Pluto+ захватывает I и Q первого RX-канала через IIO. Передача односторонняя, для повышения шанса доставки HackRF повторяет полные проходы файла в течение заданного времени. RX собирает CRC-валидные пакеты по номерам.
+
+На Mac из каталога `digital_link_plutoplus` установите утилиты и проверьте, что USB-устройство определяется:
+
+```sh
+brew install hackrf
+hackrf_info
+```
+
+Пакет устанавливает `libhackrf`, инструменты HackRF и зависимости USB. Подключите плату кабелем с линиями данных. При нескольких платах используйте `--serial` со значением из `hackrf_info`. TX использует Python ≥3.11 с NumPy/SciPy и штатный `hackrf_transfer`. Подойдёт существующая `.radio-env` или интерпретатор отдельной среды с `requirements/core.txt`, указанный через `DL_PYTHON`. [Руководство производителя по установке](https://hackrf.readthedocs.io/en/latest/installing_hackrf_software.html).
+
+На Ubuntu 24.04 установите пакеты и найдите URI платы из каталога `digital_link_plutoplus`:
+
+```sh
+sudo apt update
+sudo apt install gnuradio libiio-utils python3-numpy python3-scipy
+iio_info -s
+DL_PYTHON=/usr/bin/python3 ./scripts/check_pluto.sh
+```
+
+Задайте `FREQUENCY_HZ` на обоих ПК из настроек стенда, `PLUTO_URI` на Ubuntu из вывода IIO и `CABLE_ATTENUATION_DB` на Mac по фактическому аттенюатору. Запустите сначала RX. Для каждого опыта используйте новый путь выходного файла:
+
+```sh
+DL_PYTHON=/usr/bin/python3 ./scripts/run_rx.sh \
+  --uri "$PLUTO_URI" --frequency "$FREQUENCY_HZ" --bandwidth 1000000 \
+  --sample-rate 2000000 --seconds 15 --capture-first --max-cfo-hz 20000 \
+  --output results/hackrf_received.bin
+```
+
+После сообщения `Pluto RX1 is capturing` запустите на Mac:
+
+```sh
+./scripts/run_tx.sh --device hackrf --enable-rf \
+  --frequency "$FREQUENCY_HZ" --sample-rate 2000000 --seconds 3 \
+  --connection attenuated-cable --attenuation "$CABLE_ATTENUATION_DB" \
+  --tx-gain 0 --input examples/payload.bin
+```
+
+`--sample-rate` означает частоту отсчётов Pluto+ и должна совпадать в обеих командах. При 2 Мсэмпл/с Pluto+ использует 4 отсчёта на символ, HackRF — 16 отсчётов на символ при 8 Мсэмпл/с. Символьная скорость обеих цепочек — 500 ксимв/с. Фильтр HackRF установлен на 1,75 МГц, усилитель RF и питание на SMA выключены. `--tx-gain` управляет VGA передатчика. `--attenuation` в режиме HackRF записывает фактическое ослабление стенда в отчёт.
+
+В режиме `--capture-first` приёмник сначала сохраняет IQ во временный файл, затем закрывает запись и декодирует её. На 15 секунд при 2 Мсэмпл/с нужно около 240 МБ свободного места во временном каталоге Ubuntu. `--max-cfo-hz 20000` задаёт окно поиска ±20 кГц для компенсации расхождения генераторов. Для более длинного файла увеличьте `--seconds` TX до длительности полного прохода и оставьте достаточно времени в окне RX.
+
+Сравните `source_sha256` в `results/hackrf_tx_run.json` на Mac с `sha256` в `results/pluto_rx_run.json` на Ubuntu. Опыт успешен при `complete: true` в отчёте RX и одинаковых SHA-256. Дополнительно можно выполнить `shasum -a 256 examples/payload.bin` на Mac и `sha256sum results/hackrf_received.bin` на Ubuntu.
+
 ## Что нужно предоставить перед аппаратной проверкой
 
 Подключите Pluto+ по рабочему USB data-кабелю или настроенной сети. Укажите фактический URI, если обнаружено несколько устройств или mDNS недоступен. Для TX отдельно нужны явное разрешение пользователя, выбранная для испытания частота, RF-полоса, sample_rate, ослабление TX и описание кабелей/аттенюаторов/экранирования. Разрешение на создание проекта не включало разрешение RF TX.
